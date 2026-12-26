@@ -31,10 +31,16 @@ def shell(host, lines):
     if "forbidden" in out or "warning(s) left" in out:
         print(out)
         sys.exit("Der Server hat einen Befehl verweigert (siehe oben).")
-    if "Permission denied" in out or "Connection refused" in out or "timed out" in out:
+    if not re.search(r"^\S+:~\$", out, re.M):
         print(out)
         sys.exit("Keine Verbindung. Ist SSH im Hoststar-Kundencenter freigeschaltet (Zeit, IP)?")
     return out
+
+
+def output_lines(out):
+    """Zeilen der Ausgabe ohne die Befehlszeilen (Echo und Prompt)."""
+    lines = [l.strip() for l in out.replace("\r", "").splitlines()]
+    return [l for l in lines if l and not re.match(r"^\S+:~\$", l)]
 
 
 def pushed_commit():
@@ -64,8 +70,9 @@ def main():
 
     root = f"web/{a.site}/public_html"
     out = shell(a.host, [f"ls -1 web/{a.site}", f"ls -1 {root}/packages"])
-    if "public_html" not in out:
-        sys.exit(f"~/web/{a.site}/public_html fehlt. Ist die Domain dem Hosting zugewiesen?")
+    # Nur eine eigene Zeile «public_html» zählt; der Ordnername steht auch im Echo des Befehls.
+    if "public_html" not in output_lines(out):
+        sys.exit(f"~/web/{a.site}/public_html fehlt. Ist die Domain als eigene Website im Hosting angelegt?")
     on_server = set(re.findall(r"^([A-Za-z0-9._-]+\.zip)\s*$", out, re.M))
 
     wanted = {os.path.basename(p["file"]): p for p in manifest["packages"]}
@@ -90,6 +97,9 @@ def main():
         print("\n".join(lines))
         return
     out = shell(a.host, lines)
+    if "Permission denied" in out or "No such file or directory" in out:
+        print(out)
+        sys.exit("Der Server konnte nicht schreiben (siehe oben).")
 
     sizes = dict((m.group(2), int(m.group(1))) for m in
                  re.finditer(r"\s(\d+)\s+\w{3}\s+\d+\s+[\d:]+\s+([A-Za-z0-9._-]+\.zip)\s*$", out, re.M))
