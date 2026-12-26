@@ -4,7 +4,10 @@
   python3 -I tools/build.py            # alle Pakete
   python3 -I tools/build.py tine-ep-77 # nur einzelne (manifest enthält trotzdem alle schon gebauten)
 
-Quellen werden als Tarball eines festen Commits von GitHub geholt und in cache/ behalten.
+Quellen kommen von einem festen Stand und bleiben in cache/:
+  {"repo", "commit"}                 Tarball von GitHub
+  {"repo", "commit", "sparse": [..]} nur diese Pfade (git sparse checkout), für grosse Repos wie VCSL
+  {"hf", "revision", "path"}         Ordner eines Datensatzes auf Hugging Face
 Ergebnis in dist/: packages/<id>-<version>.zip und manifest.json.
 WAV wird mit `flac` nach FLAC gewandelt, die .sfz-Verweise werden angepasst.
 """
@@ -17,6 +20,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import urllib.parse
 import urllib.request
 import zipfile
 from datetime import datetime, timezone
@@ -56,6 +60,77 @@ def fetch_source(repo, commit):
     return folder
 
 
+def fetch_sparse(repo, commit, paths):
+    """Holt nur die angegebenen Pfade eines Commits (ohne die übrigen Blobs), gibt den Ordner zurück."""
+    os.makedirs(CACHE, exist_ok=True)
+    tag = hashlib.sha256("\n".join(paths).encode()).hexdigest()[:8]
+    folder = os.path.join(CACHE, repo.replace("/", "__") + "-" + commit[:12] + "-" + tag)
+    if os.path.isdir(folder):
+        return folder
+    tmp = folder + ".part"
+    shutil.rmtree(tmp, ignore_errors=True)
+    git = ["git", "-C", tmp]
+    subprocess.run(["git", "init", "-q", tmp], check=True)
+    subprocess.run(git + ["remote", "add", "origin", f"https://github.com/{repo}.git"], check=True)
+    subprocess.run(git + ["sparse-checkout", "set", "--no-cone", *paths], check=True)
+    print(f"  lade {repo}@{commit[:12]} (nur {len(paths)} Pfade)")
+    subprocess.run(git + ["fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", commit], check=True)
+    subprocess.run(git + ["checkout", "-q", "FETCH_HEAD"], check=True)
+    shutil.rmtree(os.path.join(tmp, ".git"))
+    os.rename(tmp, folder)
+    return folder
+
+
+def fetch_hf(dataset, revision, path):
+    """Holt einen Ordner eines Hugging-Face-Datensatzes zu einem festen Stand, gibt den Ordner zurück."""
+    os.makedirs(CACHE, exist_ok=True)
+    folder = os.path.join(CACHE, "hf__" + dataset.replace("/", "__") + "-" + revision[:12] + "-" + path.replace("/", "_"))
+    if os.path.isdir(folder):
+        return folder
+    tmp = folder + ".part"
+    os.makedirs(tmp, exist_ok=True)
+    api = f"https://huggingface.co/api/datasets/{dataset}/tree/{revision}/{urllib.parse.quote(path)}?recursive=true"
+    files = []
+    while api:
+        with urllib.request.urlopen(api) as r:
+            files += [x for x in json.load(r) if x["type"] == "file"]
+            links = r.headers.get("Link") or ""
+        m = re.search(r'<([^>]+)>;\s*rel="next"', links)
+        api = m.group(1) if m else None
+    print(f"  lade {len(files)} Dateien von huggingface.co/datasets/{dataset}@{revision[:12]}/{path}")
+    for x in files:
+        rel = os.path.relpath(x["path"], path)
+        if rel.startswith("..") or os.path.isabs(rel):
+            sys.exit(f"Unerwarteter Pfad: {x['path']}")
+        dest = os.path.join(tmp, rel)
+        if os.path.exists(dest) and os.path.getsize(dest) == x["size"]:
+            continue
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        url = f"https://huggingface.co/datasets/{dataset}/resolve/{revision}/{urllib.parse.quote(x['path'])}"
+        with urllib.request.urlopen(url) as r, open(dest + ".part", "wb") as f:
+            shutil.copyfileobj(r, f)
+        if os.path.getsize(dest + ".part") != x["size"]:
+            sys.exit(f"Grösse stimmt nicht: {x['path']}")
+        os.rename(dest + ".part", dest)
+    os.rename(tmp, folder)
+    return folder
+
+
+def source_dir(src):
+    """Ordner der Quelle; `path` darin ist die Wurzel des Pakets."""
+    if "hf" in src:
+        return fetch_hf(src["hf"], src["revision"], src["path"]), ""
+    if "sparse" in src:
+        return fetch_sparse(src["repo"], src["commit"], src["sparse"]), src.get("path", "")
+    return fetch_source(src["repo"], src["commit"]), src.get("path", "")
+
+
+def source_info(src):
+    if "hf" in src:
+        return {"hf": src["hf"], "revision": src["revision"], "path": src["path"]}
+    return {"repo": src["repo"], "commit": src["commit"]}
+
+
 def matches(rel, patterns):
     name = os.path.basename(rel)
     return any(fnmatch.fnmatch(name, p) or fnmatch.fnmatch(rel, p) for p in patterns)
@@ -90,8 +165,8 @@ def sfz_references(sfz_path):
 
 def stage_package(pkg):
     src = pkg["source"]
-    repo_dir = fetch_source(src["repo"], src["commit"])
-    base = os.path.join(repo_dir, src.get("path", ""))
+    repo_dir, sub = source_dir(src)
+    base = os.path.join(repo_dir, sub)
     if not os.path.isdir(base):
         sys.exit(f"{pkg['id']}: Pfad fehlt in der Quelle: {src.get('path')}")
 
@@ -119,7 +194,14 @@ def stage_package(pkg):
         if not shutil.which("flac"):
             sys.exit("flac fehlt (brew install flac)")
         for w in wavs:
-            subprocess.run(["flac", "-s", "--best", "-f", "-o", w[:-4] + ".flac", w], check=True)
+            r = subprocess.run(["flac", "-s", "--best", "-f", "-o", w[:-4] + ".flac", w], capture_output=True, text=True)
+            if r.returncode != 0:
+                # FLAC kennt keine Gleitkomma-WAV: erst nach 24 Bit Ganzzahl wandeln (macOS afconvert).
+                tmp = w[:-4] + ".int24.wav"
+                subprocess.run(["afconvert", "-f", "WAVE", "-d", "LEI24", w, tmp], check=True)
+                subprocess.run(["flac", "-s", "--best", "-f", "-o", w[:-4] + ".flac", tmp], check=True)
+                os.remove(tmp)
+                print(f"  {os.path.basename(w)}: Gleitkomma, als 24 Bit gewandelt")
             os.remove(w)
         for d, _, fs in os.walk(stage):
             for n in fs:
@@ -152,7 +234,7 @@ def stage_package(pkg):
         print(f"  Hinweis: {len(unused)} Audiodateien werden von keiner .sfz benutzt (z. B. {unused[0]})")
 
     info = {k: pkg[k] for k in ("id", "version", "name", "category", "main", "license", "credit")}
-    info["source"] = {"repo": src["repo"], "commit": src["commit"]}
+    info["source"] = source_info(src)
     with open(os.path.join(stage, "package.json"), "w", encoding="utf-8") as f:
         json.dump(info, f, ensure_ascii=False, indent=2)
     return stage
@@ -214,7 +296,7 @@ def main():
         print(f"  {z['files']} Dateien, ZIP {z['size'] / 1e6:.1f} MB, entpackt {z['unpacked_size'] / 1e6:.1f} MB")
         entry = {k: pkg[k] for k in ("id", "version", "name", "category", "apps", "main", "license", "credit")}
         entry.update(z)
-        entry["source"] = {"repo": pkg["source"]["repo"], "commit": pkg["source"]["commit"]}
+        entry["source"] = source_info(pkg["source"])
         entries.append(entry)
 
     manifest = {

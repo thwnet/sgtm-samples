@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-26T00:57:16Z",
+  "generated": "2026-12-26T01:36:41Z",
   "categories": [
     {
       "id": "piano",
@@ -250,6 +250,397 @@
       "source": {
         "repo": "sfzinstruments/GregSullivan.E-Pianos",
         "commit": "8c3e581acda3594b553948ff0222d4f84a698376"
+      }
+    },
+    {
+      "id": "upright-piano",
+      "version": 1,
+      "name": {
+        "de": "Klavier",
+        "en": "Upright Piano",
+        "it": "Pianoforte verticale",
+        "es": "Piano vertical"
+      },
+      "category": "piano",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "Upright Piano, Knight.sfz",
+      "license": "CC0-1.0",
+      "credit": "Versilian Community Sample Library (VCSL) by Versilian Studios, CC0, https://github.com/sgossner/VCSL",
+      "file": "packages/upright-piano-1.zip",
+      "size": 166375158,
+      "unpacked_size": 166365442,
+      "sha256": "6e02f4fcdb5782ced4c86d5938f46027257b83f43e1ad86916acf53265451b9e",
+      "files": 148,
+      "source": {
+        "repo": "sgossner/VCSL",
+        "commit": "dfcf4a4918771eee884b96ad4493de82ef84daf6"
+      }
+    },
+    {
+      "id": "felt-piano",
+      "version": 1,
+      "name": {
+        "de": "Felt-Piano",
+        "en": "Felt Piano",
+        "it": "Pianoforte con feltro",
+        "es": "Piano con fieltro"
+      },
+      "category": "piano",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "instrument.sfz",
+      "license": "public-domain",
+      "credit": "Felt Piano samples by Tom Guder, public domain; SFZ by CueHarbor, CC0, https://huggingface.co/datasets/cueharbor/starter-instruments",
+      "file": "packages/felt-piano-1.zip",
+      "size": 127248715,
+      "unpacked_size": 127335343,
+      "sha256": "6ecbf77e4836b6d86de6c8065a44beaaabf2cacdf2d8e229b56ab99270c8e1e3",
+      "files": 267,
+      "source": {
+        "hf": "cueharbor/starter-instruments",
+        "revision": "0b2c26e132a14c4e593201b4e6705483f7d1eb89",
+        "path": "felt-piano"
+      }
+    },
+    {
+      "id": "violin-ensemble",
+      "version": 1,
+      "name": {
+        "de": "Violinen",
+        "en": "Violin Section",
+        "it": "Sezione di violini",
+        "es": "Sección de violines"
+      },
+      "category": "strings",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "ViolinEnsSusVib.sfz",
+      "license": "CC0-1.0",
+      "credit": "Versilian Studios Chamber Orchestra 2 Community Edition, CC0, https://github.com/sgossner/VSCO-2-CE",
+      "file": "packages/violin-ensemble-1.zip",
+      "size": 17922893,
+      "unpacked_size": 17924036,
+      "sha256": "050d76a40e22c36b119538ffa12db6e7e4c2ef83363376c7b057a5ce7ab73b9c",
+      "files": 25,
+      "source": {
+        "repo": "sgossner/VSCO-2-CE",
+        "commit": "6dd651d55dde97fd4028699be9d4481f26917891"
+      }
+    },
+    {
+      "id": "viola-ensemble",
+      "version": 1,
+      "name": {
+        "de": "Bratschen",
+        "en": "Viola Section",
+        "it": "Sezione di viole",
+        "es": "Sección de violas"
+      },
+      "category": "strings",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "ViolaEnsSusVib.sfz",
+      "license": "CC0-1.0",
+      "credit": "Versilian Studios Chamber Orchestra 2 Community Edition, CC0, https://github.com/sgossner/VSCO-2-CE",
+      "file": "packages/viola-ensemble-1.zip",
+      "size": 41653842,
+      "unpacked_size": 41654508,
+      "sha256": "4f5f33c35ce39e2d2ef32fd743731cf72f1b62f38c648664184859a338a84d74",
+      "files": 29,
+      "source": {
+        "repo": "sgossner/VSCO-2-CE",
+        "commit": "6dd651d55dde97fd4028699be9d4481f26917891"
+      }
+    },
+    {
+      "id": "cello-ensemble",
+      "version": 1,
+      "name": {
+        "de": "Celli",
+        "en": "Cello Section",
+        "it": "Sezione di violoncelli",
+        "es": "Sección de violonchelos"
+      },
+      "category": "strings",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "CelloEnsSusVib.sfz",
+      "license": "CC0-1.0",
+      "credit": "Versilian Studios Chamber Orchestra 2 Community Edition, CC0, https://github.com/sgossner/VSCO-2-CE",
+      "file": "packages/cello-ensemble-1.zip",
+      "size": 40678154,
+      "unpacked_size": 40678962,
+      "sha256": "35d060a8480bd0f82248a405503c51de91fafafc2451f59ac370faa5f66d3d40",
+      "files": 30,
+      "source": {
+        "repo": "sgossner/VSCO-2-CE",
+        "commit": "6dd651d55dde97fd4028699be9d4481f26917891"
+      }
+    },
+    {
+      "id": "double-bass-pizz",
+      "version": 1,
+      "name": {
+        "de": "Kontrabass Pizzicato",
+        "en": "Double Bass Pizzicato",
+        "it": "Contrabbasso pizzicato",
+        "es": "Contrabajo pizzicato"
+      },
+      "category": "bass",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "d_smolken_rubner_bass_pizz.sfz",
+      "license": "CC0-1.0",
+      "credit": "1958 double bass played and mapped by D. Smolken, CC0, https://github.com/sfzinstruments/dsmolken.double-bass",
+      "file": "packages/double-bass-pizz-1.zip",
+      "size": 36804868,
+      "unpacked_size": 36800824,
+      "sha256": "697a55f21249b94d1e92a0ee54fe5a3a621264f53e44ff4575702fa91a957613",
+      "files": 191,
+      "source": {
+        "repo": "sfzinstruments/dsmolken.double-bass",
+        "commit": "c2985eb647109d2a8f30a70071e3e163339d7396"
+      }
+    },
+    {
+      "id": "vibraphone",
+      "version": 1,
+      "name": {
+        "de": "Vibraphon",
+        "en": "Vibraphone",
+        "it": "Vibrafono",
+        "es": "Vibráfono"
+      },
+      "category": "bell",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "Vibraphone - Soft Mallets.sfz",
+      "license": "CC0-1.0",
+      "credit": "Versilian Community Sample Library (VCSL) by Versilian Studios, CC0, https://github.com/sgossner/VCSL",
+      "file": "packages/vibraphone-1.zip",
+      "size": 4747093,
+      "unpacked_size": 4747207,
+      "sha256": "abc2318bfc0c20ff25cea4f975cdcaa492dce67a887daf9c2d409e689edfea8c",
+      "files": 25,
+      "source": {
+        "repo": "sgossner/VCSL",
+        "commit": "dfcf4a4918771eee884b96ad4493de82ef84daf6"
+      }
+    },
+    {
+      "id": "glockenspiel",
+      "version": 1,
+      "name": {
+        "de": "Glockenspiel",
+        "en": "Glockenspiel",
+        "it": "Glockenspiel",
+        "es": "Glockenspiel"
+      },
+      "category": "bell",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "Glockenspiel.sfz",
+      "license": "CC0-1.0",
+      "credit": "Versilian Community Sample Library (VCSL) by Versilian Studios, CC0, https://github.com/sgossner/VCSL",
+      "file": "packages/glockenspiel-1.zip",
+      "size": 2314341,
+      "unpacked_size": 2315297,
+      "sha256": "6ad53e06a6274a41795e6a3751683f7b419f00075181d9802fa3214bf1f0caa1",
+      "files": 21,
+      "source": {
+        "repo": "sgossner/VCSL",
+        "commit": "dfcf4a4918771eee884b96ad4493de82ef84daf6"
+      }
+    },
+    {
+      "id": "synth-strings-1",
+      "version": 1,
+      "name": {
+        "de": "Synth-Strings 1",
+        "en": "Synth Strings 1",
+        "it": "Archi sintetici 1",
+        "es": "Cuerdas sintéticas 1"
+      },
+      "category": "strings",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "SynthStrings1 20200528.sfz",
+      "license": "CC0-1.0",
+      "credit": "FreePats Synth Strings 1, CC0, https://github.com/freepats/synth-strings-1",
+      "file": "packages/synth-strings-1-1.zip",
+      "size": 3933552,
+      "unpacked_size": 3936984,
+      "sha256": "7bd022623cfff5a6a69c6ea44200e057a5680eb5a7c5c1ca23fe9c7764ce9e54",
+      "files": 16,
+      "source": {
+        "repo": "freepats/synth-strings-1",
+        "commit": "c0ecbfd69cc242703c6342fcb3a7ffe8cd493ec7"
+      }
+    },
+    {
+      "id": "synth-strings-2",
+      "version": 1,
+      "name": {
+        "de": "Synth-Strings 2",
+        "en": "Synth Strings 2",
+        "it": "Archi sintetici 2",
+        "es": "Cuerdas sintéticas 2"
+      },
+      "category": "strings",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "SynthStrings2 20200528.sfz",
+      "license": "CC0-1.0",
+      "credit": "FreePats Synth Strings 2, CC0, https://github.com/freepats/synth-strings-2",
+      "file": "packages/synth-strings-2-1.zip",
+      "size": 5851988,
+      "unpacked_size": 5855143,
+      "sha256": "50da9da79f58c3c2d4c9c626f6b959d062b8e8d50d333842119c3928ab34b1ef",
+      "files": 22,
+      "source": {
+        "repo": "freepats/synth-strings-2",
+        "commit": "1f4f3ba29bcbbb182fa9843f3e3acb463155e9aa"
+      }
+    },
+    {
+      "id": "string-machine",
+      "version": 1,
+      "name": {
+        "de": "String Machine",
+        "en": "String Machine",
+        "it": "String machine",
+        "es": "String machine"
+      },
+      "category": "strings",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "String_Machine.sfz",
+      "license": "CC0-1.0",
+      "credit": "Analog synth renderings by User1362, CC0, https://github.com/User1362/cc0-obxf-multisamples",
+      "file": "packages/string-machine-1.zip",
+      "size": 2452050,
+      "unpacked_size": 2455659,
+      "sha256": "a11a24a6cf6fea60c478bfa717703088d7291668c3b3b0f6734f077770220632",
+      "files": 8,
+      "source": {
+        "repo": "User1362/cc0-obxf-multisamples",
+        "commit": "235db5a8b89a75d9ffc8817250c8da6ddf3cb828"
+      }
+    },
+    {
+      "id": "soft-strings",
+      "version": 1,
+      "name": {
+        "de": "Sanfte Synth-Strings",
+        "en": "Soft Strings",
+        "it": "Archi morbidi",
+        "es": "Cuerdas suaves"
+      },
+      "category": "strings",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "Soft_Strings.sfz",
+      "license": "CC0-1.0",
+      "credit": "Analog synth renderings by User1362, CC0, https://github.com/User1362/cc0-obxf-multisamples",
+      "file": "packages/soft-strings-1.zip",
+      "size": 3082422,
+      "unpacked_size": 3086058,
+      "sha256": "10c2d69d4142d23ac4dbac1bcb0f889d1967bd14f3996688abf3ed7cdafafa6f",
+      "files": 8,
+      "source": {
+        "repo": "User1362/cc0-obxf-multisamples",
+        "commit": "235db5a8b89a75d9ffc8817250c8da6ddf3cb828"
+      }
+    },
+    {
+      "id": "gentle-synth-ensemble",
+      "version": 1,
+      "name": {
+        "de": "Sanftes Synth-Ensemble",
+        "en": "Gentle Synth Ensemble",
+        "it": "Ensemble sintetico delicato",
+        "es": "Conjunto sintético suave"
+      },
+      "category": "strings",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "Gentle_Synthy_Ensemble.sfz",
+      "license": "CC0-1.0",
+      "credit": "Analog synth renderings by User1362, CC0, https://github.com/User1362/cc0-obxf-multisamples",
+      "file": "packages/gentle-synth-ensemble-1.zip",
+      "size": 3344172,
+      "unpacked_size": 3347607,
+      "sha256": "17de400156f506b91549f46b5046d1c04a576dcfe42e504c7a325df77d0cb6b0",
+      "files": 8,
+      "source": {
+        "repo": "User1362/cc0-obxf-multisamples",
+        "commit": "235db5a8b89a75d9ffc8817250c8da6ddf3cb828"
+      }
+    },
+    {
+      "id": "stringesque",
+      "version": 1,
+      "name": {
+        "de": "Stringesque",
+        "en": "Stringesque",
+        "it": "Stringesque",
+        "es": "Stringesque"
+      },
+      "category": "strings",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "Stringesque.sfz",
+      "license": "CC0-1.0",
+      "credit": "Analog synth renderings by User1362, CC0, https://github.com/User1362/cc0-obxf-multisamples",
+      "file": "packages/stringesque-1.zip",
+      "size": 4215958,
+      "unpacked_size": 4219630,
+      "sha256": "61af95fae80907c63b171c5ee19e704e28a3181ee314425d1d6ef5184ce8fcce",
+      "files": 8,
+      "source": {
+        "repo": "User1362/cc0-obxf-multisamples",
+        "commit": "235db5a8b89a75d9ffc8817250c8da6ddf3cb828"
+      }
+    },
+    {
+      "id": "string-section-large",
+      "version": 1,
+      "name": {
+        "de": "Grosse Synth-Streicher",
+        "en": "Large Synth Strings",
+        "it": "Grande sezione d'archi sintetici",
+        "es": "Gran sección de cuerdas sintéticas"
+      },
+      "category": "strings",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "String_Section_Large.sfz",
+      "license": "CC0-1.0",
+      "credit": "Analog synth renderings by User1362, CC0, https://github.com/User1362/cc0-obxf-multisamples",
+      "file": "packages/string-section-large-1.zip",
+      "size": 3264108,
+      "unpacked_size": 3267570,
+      "sha256": "5088231dcc90ef3f160ff8d3353437bd86be40228686bab12da22e6acddd42a7",
+      "files": 8,
+      "source": {
+        "repo": "User1362/cc0-obxf-multisamples",
+        "commit": "235db5a8b89a75d9ffc8817250c8da6ddf3cb828"
       }
     }
   ]
