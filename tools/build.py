@@ -61,6 +61,7 @@ def matches(rel, patterns):
     return any(fnmatch.fnmatch(name, p) or fnmatch.fnmatch(rel, p) for p in patterns)
 
 
+DEFINE_RE = re.compile(r"\s*#define\s+(\$[A-Za-z0-9_]+)\s+(\S+)")
 SAMPLE_RE = re.compile(r"\b(sample|default_path)=(.+?)(?=\s+[A-Za-z0-9_]+=|\s*<|\s*$)")
 
 
@@ -68,9 +69,16 @@ def sfz_references(sfz_path):
     """Liefert alle Sample-Pfade einer .sfz-Datei, relativ zu ihrem Ordner (ohne #include)."""
     refs = []
     default_path = ""
+    defines = {}
     with open(sfz_path, encoding="utf-8", errors="replace") as f:
         for line in f:
             line = line.split("//", 1)[0]
+            m = DEFINE_RE.match(line)
+            if m:
+                defines[m.group(1)] = m.group(2)
+                continue
+            for name in sorted(defines, key=len, reverse=True):
+                line = line.replace(name, defines[name])
             for key, value in SAMPLE_RE.findall(line):
                 value = value.strip().replace("\\", "/")
                 if key == "default_path":

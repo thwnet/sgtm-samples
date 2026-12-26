@@ -1,0 +1,256 @@
+{
+  "format": 1,
+  "generated": "2026-12-26T00:57:16Z",
+  "categories": [
+    {
+      "id": "piano",
+      "name": {
+        "de": "Piano",
+        "en": "Piano",
+        "it": "Piano",
+        "es": "Piano"
+      }
+    },
+    {
+      "id": "epiano",
+      "name": {
+        "de": "E-Piano",
+        "en": "E-Piano",
+        "it": "E-Piano",
+        "es": "E-Piano"
+      }
+    },
+    {
+      "id": "organ",
+      "name": {
+        "de": "Organ",
+        "en": "Organ",
+        "it": "Organ",
+        "es": "Organ"
+      }
+    },
+    {
+      "id": "keys",
+      "name": {
+        "de": "Keys",
+        "en": "Keys",
+        "it": "Keys",
+        "es": "Keys"
+      }
+    },
+    {
+      "id": "strings",
+      "name": {
+        "de": "Strings",
+        "en": "Strings",
+        "it": "Strings",
+        "es": "Strings"
+      }
+    },
+    {
+      "id": "brass",
+      "name": {
+        "de": "Brass",
+        "en": "Brass",
+        "it": "Brass",
+        "es": "Brass"
+      }
+    },
+    {
+      "id": "winds",
+      "name": {
+        "de": "Winds",
+        "en": "Winds",
+        "it": "Winds",
+        "es": "Winds"
+      }
+    },
+    {
+      "id": "choir",
+      "name": {
+        "de": "Choir",
+        "en": "Choir",
+        "it": "Choir",
+        "es": "Choir"
+      }
+    },
+    {
+      "id": "guitar",
+      "name": {
+        "de": "Guitar",
+        "en": "Guitar",
+        "it": "Guitar",
+        "es": "Guitar"
+      }
+    },
+    {
+      "id": "bass",
+      "name": {
+        "de": "Bass",
+        "en": "Bass",
+        "it": "Bass",
+        "es": "Bass"
+      }
+    },
+    {
+      "id": "bell",
+      "name": {
+        "de": "Bell",
+        "en": "Bell",
+        "it": "Bell",
+        "es": "Bell"
+      }
+    },
+    {
+      "id": "pad",
+      "name": {
+        "de": "Pad",
+        "en": "Pad",
+        "it": "Pad",
+        "es": "Pad"
+      }
+    },
+    {
+      "id": "lead",
+      "name": {
+        "de": "Lead",
+        "en": "Lead",
+        "it": "Lead",
+        "es": "Lead"
+      }
+    },
+    {
+      "id": "pluck",
+      "name": {
+        "de": "Pluck",
+        "en": "Pluck",
+        "it": "Pluck",
+        "es": "Pluck"
+      }
+    },
+    {
+      "id": "drums",
+      "name": {
+        "de": "Drums",
+        "en": "Drums",
+        "it": "Drums",
+        "es": "Drums"
+      }
+    },
+    {
+      "id": "fx",
+      "name": {
+        "de": "FX",
+        "en": "FX",
+        "it": "FX",
+        "es": "FX"
+      }
+    }
+  ],
+  "packages": [
+    {
+      "id": "tine-ep-77",
+      "version": 1,
+      "name": {
+        "de": "Tine-E-Piano 77",
+        "en": "Tine E-Piano 77",
+        "it": "Piano elettrico a lamelle 77",
+        "es": "Piano eléctrico de láminas 77"
+      },
+      "category": "epiano",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "_jRhodes-stereo-looped.sfz",
+      "license": "CC-BY-4.0",
+      "credit": "jRhodes3c by Jeff Learman, CC BY 4.0, https://github.com/sfzinstruments/jlearman.jRhodes3c",
+      "file": "packages/tine-ep-77-1.zip",
+      "size": 11554740,
+      "unpacked_size": 11558331,
+      "sha256": "01972202b4ae748989f10f8f4e65a74e6a0fd43e2aaecc28bb05a2622aedf56f",
+      "files": 70,
+      "source": {
+        "repo": "sfzinstruments/jlearman.jRhodes3c",
+        "commit": "a61459a0cbf9c8f20d269b68693c656ff352de78"
+      }
+    },
+    {
+      "id": "electric-grand",
+      "version": 1,
+      "name": {
+        "de": "Electric Grand",
+        "en": "Electric Grand",
+        "it": "Electric Grand",
+        "es": "Electric Grand"
+      },
+      "category": "epiano",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "CP80.sfz",
+      "license": "CC-BY-3.0",
+      "credit": "Electric Grand Piano samples by Greg Sullivan, SFZ mapping by kinwie, CC BY 3.0, https://github.com/sfzinstruments/GregSullivan.E-Pianos",
+      "file": "packages/electric-grand-1.zip",
+      "size": 11024711,
+      "unpacked_size": 11033124,
+      "sha256": "e0d605b50db1389257c8bbb2322e923808472e70d409c4dd59a3c4c33aae7675",
+      "files": 85,
+      "source": {
+        "repo": "sfzinstruments/GregSullivan.E-Pianos",
+        "commit": "8c3e581acda3594b553948ff0222d4f84a698376"
+      }
+    },
+    {
+      "id": "reed-ep",
+      "version": 1,
+      "name": {
+        "de": "Reed-E-Piano",
+        "en": "Reed E-Piano",
+        "it": "Piano elettrico ad ancia",
+        "es": "Piano eléctrico de lengüeta"
+      },
+      "category": "epiano",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "Wurlitzer EP200.sfz",
+      "license": "CC-BY-3.0",
+      "credit": "Electric Piano samples by Greg Sullivan, SFZ mapping by kinwie, CC BY 3.0, https://github.com/sfzinstruments/GregSullivan.E-Pianos",
+      "file": "packages/reed-ep-1.zip",
+      "size": 2405569,
+      "unpacked_size": 2417860,
+      "sha256": "87864a240c9e35d8b1b6a6652df5e642556b105111db6c66ebd1235a2d2a7653",
+      "files": 46,
+      "source": {
+        "repo": "sfzinstruments/GregSullivan.E-Pianos",
+        "commit": "8c3e581acda3594b553948ff0222d4f84a698376"
+      }
+    },
+    {
+      "id": "pluck-reed-piano",
+      "version": 1,
+      "name": {
+        "de": "Zupf-Reed-Piano",
+        "en": "Plucked Reed Piano",
+        "it": "Piano ad ancia pizzicata",
+        "es": "Piano de lengüeta punteada"
+      },
+      "category": "epiano",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "Pianet T.sfz",
+      "license": "CC-BY-3.0",
+      "credit": "Electric Piano samples by Greg Sullivan, SFZ mapping by kinwie, CC BY 3.0, https://github.com/sfzinstruments/GregSullivan.E-Pianos",
+      "file": "packages/pluck-reed-piano-1.zip",
+      "size": 8066084,
+      "unpacked_size": 8075439,
+      "sha256": "e93d444b14ecb6c2ceb0ff4980ada6b1b3bf6658775eb0d96382205efe1af726",
+      "files": 53,
+      "source": {
+        "repo": "sfzinstruments/GregSullivan.E-Pianos",
+        "commit": "8c3e581acda3594b553948ff0222d4f84a698376"
+      }
+    }
+  ]
+}
