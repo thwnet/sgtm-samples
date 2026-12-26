@@ -8,6 +8,7 @@ Quellen kommen von einem festen Stand und bleiben in cache/:
   {"repo", "commit"}                 Tarball von GitHub
   {"repo", "commit", "sparse": [..]} nur diese Pfade (git sparse checkout), für grosse Repos wie VCSL
   {"hf", "revision", "path"}         Ordner eines Datensatzes auf Hugging Face
+  {"url", "sha256"}                  Archiv (.tar.xz, .tar.gz, .zip) von einer festen Adresse, Prüfsumme Pflicht
 Ergebnis in dist/: packages/<id>-<version>.zip und manifest.json.
 WAV wird mit `flac` nach FLAC gewandelt, die .sfz-Verweise werden angepasst.
 """
@@ -116,10 +117,42 @@ def fetch_hf(dataset, revision, path):
     return folder
 
 
+def fetch_url(url, sha256):
+    """Holt ein Archiv, prüft die Prüfsumme und entpackt es. Hat es genau einen Ordner, ist der die Wurzel."""
+    os.makedirs(CACHE, exist_ok=True)
+    folder = os.path.join(CACHE, "url-" + sha256[:16])
+    if not os.path.isdir(folder):
+        archive = folder + "-" + os.path.basename(urllib.parse.urlparse(url).path)
+        if not os.path.exists(archive):
+            print(f"  lade {url}")
+            with urllib.request.urlopen(url) as r, open(archive + ".part", "wb") as f:
+                shutil.copyfileobj(r, f)
+            os.rename(archive + ".part", archive)
+        if hashlib.sha256(open(archive, "rb").read()).hexdigest() != sha256:
+            sys.exit(f"Prüfsumme stimmt nicht: {url}")
+        tmp = folder + ".part"
+        shutil.rmtree(tmp, ignore_errors=True)
+        os.makedirs(tmp)
+        if archive.endswith(".zip"):
+            with zipfile.ZipFile(archive) as z:
+                for name in z.namelist():
+                    if name.startswith("/") or ".." in name.split("/"):
+                        sys.exit(f"Unsicherer Pfad im Archiv: {name}")
+                z.extractall(tmp)
+        else:
+            with tarfile.open(archive) as t:
+                t.extractall(tmp, filter="data")
+        os.rename(tmp, folder)
+    inner = [n for n in os.listdir(folder) if not n.startswith(".")]
+    return os.path.join(folder, inner[0]) if len(inner) == 1 and os.path.isdir(os.path.join(folder, inner[0])) else folder
+
+
 def source_dir(src):
     """Ordner der Quelle; `path` darin ist die Wurzel des Pakets."""
     if "hf" in src:
         return fetch_hf(src["hf"], src["revision"], src["path"]), ""
+    if "url" in src:
+        return fetch_url(src["url"], src["sha256"]), src.get("path", "")
     if "sparse" in src:
         return fetch_sparse(src["repo"], src["commit"], src["sparse"]), src.get("path", "")
     return fetch_source(src["repo"], src["commit"]), src.get("path", "")
@@ -128,6 +161,8 @@ def source_dir(src):
 def source_info(src):
     if "hf" in src:
         return {"hf": src["hf"], "revision": src["revision"], "path": src["path"]}
+    if "url" in src:
+        return {"url": src["url"], "sha256": src["sha256"]}
     return {"repo": src["repo"], "commit": src["commit"]}
 
 
@@ -140,12 +175,15 @@ DEFINE_RE = re.compile(r"\s*#define\s+(\$[A-Za-z0-9_]+)\s+(\S+)")
 SAMPLE_RE = re.compile(r"\b(sample|default_path)=(.+?)(?=\s+[A-Za-z0-9_]+=|\s*<|\s*$)")
 
 
-def sfz_references(sfz_path):
-    """Liefert alle Sample-Pfade einer .sfz-Datei, relativ zu ihrem Ordner (ohne #include)."""
-    refs = []
-    default_path = ""
-    defines = {}
-    with open(sfz_path, encoding="utf-8", errors="replace") as f:
+INCLUDE_RE = re.compile(r'\s*#include\s+"([^"]+)"')
+
+
+def sfz_lines(path, root, defines, depth=0):
+    """Zeilen einer .sfz-Datei mit aufgelösten #define und #include (relativ zum Ordner der Haupt-SFZ, wie im Leser der App)."""
+    if depth > 8:
+        sys.exit(f"#include zu tief: {path}")
+    out = []
+    with open(path, encoding="utf-8", errors="replace") as f:
         for line in f:
             line = line.split("//", 1)[0]
             m = DEFINE_RE.match(line)
@@ -154,12 +192,28 @@ def sfz_references(sfz_path):
                 continue
             for name in sorted(defines, key=len, reverse=True):
                 line = line.replace(name, defines[name])
-            for key, value in SAMPLE_RE.findall(line):
-                value = value.strip().replace("\\", "/")
-                if key == "default_path":
-                    default_path = value
-                elif not value.startswith("*"):  # *sine, *noise usw. sind eingebaut
-                    refs.append(os.path.normpath(default_path + value))
+            m = INCLUDE_RE.match(line)
+            if m:
+                inc = os.path.normpath(os.path.join(root, m.group(1).replace("\\", "/")))
+                if not os.path.exists(inc):
+                    sys.exit(f"#include fehlt: {m.group(1)} in {path}")
+                out += sfz_lines(inc, root, defines, depth + 1)
+                continue
+            out.append(line)
+    return out
+
+
+def sfz_references(sfz_path):
+    """Liefert alle Sample-Pfade einer .sfz-Datei samt #include, relativ zu ihrem Ordner."""
+    refs = []
+    default_path = ""
+    for line in sfz_lines(sfz_path, os.path.dirname(sfz_path), {}):
+        for key, value in SAMPLE_RE.findall(line):
+            value = value.strip().replace("\\", "/")
+            if key == "default_path":
+                default_path = value
+            elif not value.startswith("*"):  # *sine, *noise usw. sind eingebaut
+                refs.append(os.path.normpath(default_path + value))
     return refs
 
 
@@ -214,18 +268,15 @@ def stage_package(pkg):
     if not os.path.exists(main):
         sys.exit(f"{pkg['id']}: Haupt-SFZ fehlt: {pkg['main']}")
 
-    # Jedes referenzierte Sample muss da sein
+    # Jedes Sample, das die Haupt-SFZ (mit #include) braucht, muss da sein
     missing = []
     used = set()
-    for d, _, fs in os.walk(stage):
-        for n in fs:
-            if n.lower().endswith(".sfz"):
-                sfz = os.path.join(d, n)
-                for ref in sfz_references(sfz):
-                    target = os.path.normpath(os.path.join(d, ref))
-                    used.add(target)
-                    if not os.path.exists(target):
-                        missing.append(f"{os.path.relpath(sfz, stage)} -> {ref}")
+    d = os.path.dirname(main)
+    for ref in sfz_references(main):
+        target = os.path.normpath(os.path.join(d, ref))
+        used.add(target)
+        if not os.path.exists(target):
+            missing.append(f"{pkg['main']} -> {ref}")
     if missing:
         sys.exit(f"{pkg['id']}: {len(missing)} Samples fehlen, z. B.\n  " + "\n  ".join(missing[:10]))
     unused = [os.path.relpath(os.path.join(d, n), stage) for d, _, fs in os.walk(stage) for n in fs

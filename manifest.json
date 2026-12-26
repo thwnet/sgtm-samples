@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-26T01:36:41Z",
+  "generated": "2026-12-26T01:48:56Z",
   "categories": [
     {
       "id": "piano",
@@ -641,6 +641,188 @@
       "source": {
         "repo": "User1362/cc0-obxf-multisamples",
         "commit": "235db5a8b89a75d9ffc8817250c8da6ddf3cb828"
+      }
+    },
+    {
+      "id": "tine-ep-77-long",
+      "version": 1,
+      "name": {
+        "de": "Tine-E-Piano 77 lang",
+        "en": "Tine E-Piano 77 Long",
+        "it": "Piano elettrico a lamelle 77 lungo",
+        "es": "Piano eléctrico de láminas 77 largo"
+      },
+      "category": "epiano",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "jRhodes3d-st.sfz",
+      "license": "CC-BY-4.0",
+      "credit": "Samples from jRhodes3d by Jeff Learman, CC BY 4.0, https://github.com/sfzinstruments/jlearman.jRhodes3d",
+      "file": "packages/tine-ep-77-long-1.zip",
+      "size": 37953495,
+      "unpacked_size": 37952693,
+      "sha256": "66ab7978d33ae988a70b4704047d5bac0f86bf3ccf0fe3c2960b9ab5aabd4836",
+      "files": 69,
+      "source": {
+        "repo": "sfzinstruments/jlearman.jRhodes3d",
+        "commit": "4508215a0ec6613a2af19d6f4dc7b329e0e7bba0"
+      }
+    },
+    {
+      "id": "drawbar-organ",
+      "version": 1,
+      "name": {
+        "de": "Drawbar-Orgel",
+        "en": "Drawbar Organ",
+        "it": "Organo a registri",
+        "es": "Órgano de barras"
+      },
+      "category": "organ",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "DrawbarOrganEmulation-20190712.sfz",
+      "license": "CC0-1.0",
+      "credit": "Drawbar Organ Emulation, FreePats, CC0, https://freepats.zenvoid.org/Organ/electric-organ.html",
+      "file": "packages/drawbar-organ-1.zip",
+      "size": 2043571,
+      "unpacked_size": 2043008,
+      "sha256": "80d8a5e54d42035eb20bdde8737c4150a6398593116e39f3776052947b36e3fd",
+      "files": 19,
+      "source": {
+        "url": "https://freepats.zenvoid.org/Organ/DrawbarOrganEmulation/DrawbarOrganEmulation-SFZ-20190712.tar.xz",
+        "sha256": "e2da18b0a4d13be7020037e18e4a719387433357e7603d0773990e794dcf5d0f"
+      }
+    },
+    {
+      "id": "percussive-organ",
+      "version": 1,
+      "name": {
+        "de": "Perkussive Orgel",
+        "en": "Percussive Organ",
+        "it": "Organo percussivo",
+        "es": "Órgano percusivo"
+      },
+      "category": "organ",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "PercussiveOrganEmulation-20190715.sfz",
+      "license": "CC0-1.0",
+      "credit": "Percussive Organ Emulation, FreePats, CC0, https://freepats.zenvoid.org/Organ/electric-organ.html",
+      "file": "packages/percussive-organ-1.zip",
+      "size": 4742265,
+      "unpacked_size": 4741040,
+      "sha256": "1a3202d6358bda264268b48d9a026329efcacf552798c5fa780a959e3a2d7172",
+      "files": 35,
+      "source": {
+        "url": "https://freepats.zenvoid.org/Organ/PercussiveOrganEmulation/PercussiveOrganEmulation-SFZ-20190715.tar.xz",
+        "sha256": "c4841f2e7f352692cf14a85a96bd1f40a9ea7a9e2a9ce3512606885d000978c8"
+      }
+    },
+    {
+      "id": "rock-organ",
+      "version": 1,
+      "name": {
+        "de": "Rock-Orgel",
+        "en": "Rock Organ",
+        "it": "Organo rock",
+        "es": "Órgano rock"
+      },
+      "category": "organ",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "RockOrganEmulation-20190715.sfz",
+      "license": "CC0-1.0",
+      "credit": "Rock Organ Emulation, FreePats, CC0, https://freepats.zenvoid.org/Organ/electric-organ.html",
+      "file": "packages/rock-organ-1.zip",
+      "size": 6534462,
+      "unpacked_size": 6533617,
+      "sha256": "88da98c31f3da9c368d56e16a48b9e082ba8d3377dbc1196c2cb52bf4fc7fa01",
+      "files": 35,
+      "source": {
+        "url": "https://freepats.zenvoid.org/Organ/RockOrganEmulation/RockOrganEmulation-SFZ-20190715.tar.xz",
+        "sha256": "07321d9498dc31982c44ea9483919df3f426e3d392a15bb2947b0e3fe247f718"
+      }
+    },
+    {
+      "id": "church-organ",
+      "version": 1,
+      "name": {
+        "de": "Kirchenorgel",
+        "en": "Church Organ",
+        "it": "Organo da chiesa",
+        "es": "Órgano de iglesia"
+      },
+      "category": "organ",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "ChurchOrganEmulation-20190924.sfz",
+      "license": "CC0-1.0",
+      "credit": "Church Organ Emulation, FreePats, CC0, https://freepats.zenvoid.org/Organ/pipe-organ.html",
+      "file": "packages/church-organ-1.zip",
+      "size": 6313917,
+      "unpacked_size": 6313511,
+      "sha256": "b2bdc603a2c5f70238e534f3ee963c25a0265269f2ca6a40521246cf2faf9f6a",
+      "files": 14,
+      "source": {
+        "url": "https://freepats.zenvoid.org/Organ/ChurchOrganEmulation/ChurchOrganEmulation-SFZ-20190924.tar.xz",
+        "sha256": "1f0b70a2c2af14cdf051ef2d256b3bb652e7d64c0fdc8bed06642ad2af916db9"
+      }
+    },
+    {
+      "id": "club-drum-kit",
+      "version": 1,
+      "name": {
+        "de": "Club-Drumkit",
+        "en": "Club Drum Kit",
+        "it": "Batteria da club",
+        "es": "Batería de club"
+      },
+      "category": "drums",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "Programs/06-mid-mic.sfz",
+      "license": "CC0-1.0",
+      "credit": "Virtuosity Drums by Versilian Studios and Karoryfer Samples, CC0, https://github.com/sfzinstruments/virtuosity_drums",
+      "file": "packages/club-drum-kit-1.zip",
+      "size": 266320509,
+      "unpacked_size": 266611897,
+      "sha256": "f232db6bdcb96daccca7b4115633e609ea664df1033f316122250ff764b51495",
+      "files": 1326,
+      "source": {
+        "repo": "sfzinstruments/virtuosity_drums",
+        "commit": "9f04cf9a734527edfbb0a4eee1f674e45bbf71bc"
+      }
+    },
+    {
+      "id": "vintage-drum-kit",
+      "version": 1,
+      "name": {
+        "de": "Vintage-Drumkit",
+        "en": "Vintage Drum Kit",
+        "it": "Batteria vintage",
+        "es": "Batería vintage"
+      },
+      "category": "drums",
+      "apps": [
+        "ns4-buddy"
+      ],
+      "main": "Programs/08-vintage-mic.sfz",
+      "license": "CC0-1.0",
+      "credit": "Virtuosity Drums by Versilian Studios and Karoryfer Samples, CC0, https://github.com/sfzinstruments/virtuosity_drums",
+      "file": "packages/vintage-drum-kit-1.zip",
+      "size": 129754761,
+      "unpacked_size": 130108536,
+      "sha256": "4258d7f06bafd1f22afafd0bb1beb30e188e995b9f34827a5bcfefa241cbec65",
+      "files": 990,
+      "source": {
+        "repo": "sfzinstruments/virtuosity_drums",
+        "commit": "9f04cf9a734527edfbb0a4eee1f674e45bbf71bc"
       }
     }
   ]
