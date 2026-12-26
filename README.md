@@ -16,6 +16,11 @@ und auf dem Webserver der Apps.
    Steht im Paket `"autoloop": {"crossfade": 0.4}`, bekommt jedes Sample der Haupt-SFZ eine Schleife mit
    Überblendung (`tools/autoloop.c`, baut sich selbst nach `cache/`): für gehaltene Klänge ohne Schleife,
    die sonst nach ein paar Sekunden verstummen. Der Build zeigt pro Sample Lage und Korrelation der Schleife.
+   Seit 26.12.2026 sucht das Werkzeug zuerst Start und Ende, vor denen die Hüllkurve gleich verläuft (1,2 s in dB),
+   und passt erst dann den Start an die Wellenform an: Flächen, die langsam an- und abschwellen (Soft Strings etwa
+   9 dB alle 0,9 s), klangen sonst an der Schleife wie neu angespielt. Soft Strings, String Section Large und
+   Stringesque sind damit als v3 mit 0,9 s Überblendung gebaut (Wahl Thomas nach Hörprobe); die übrigen
+   Pakete mit Schleife sind noch v2 mit der alten Suche und bekommen die neue erst beim nächsten Build.
 3. **Veröffentlichen:** `python3 -I tools/publish.py` legt für jede neue Paketversion einen Release
    `<id>-v<version>` mit der ZIP an und kopiert `manifest.json` in den Hauptordner.
    Committen und pushen.

@@ -167,31 +167,53 @@ int main(int argc, char **argv) {
             return 1;
         }
     }
-    // Schleife so lang wie möglich: Start nach der Überblendung, Ende am Schluss des gleichmässigen Teils.
-    long searchS = w.rate * 3 / 10, searchE = w.rate * 3 / 10;
-    if (searchS > span / 6) searchS = span / 6;
-    if (searchE > span / 6) searchE = span / 6;
-    long s0 = usableStart + fade, e1 = usableEnd;
-    double best = -2;
-    long bestS = s0, bestE = e1;
-    // Grob: Ende in 8 Schritten, Start in Schritten zu 4 Frames, jede 4. Probe.
-    for (int k = 0; k < 8; k++) {
-        long e = e1 - searchE * k / 7;
-        for (long s = s0; s <= s0 + searchS; s += 4) {
-            double r = correlation(&w, s - fade, e - fade, fade, 4);
-            if (r > best) { best = r; bestS = s; bestE = e; }
+    // Viele Flächen schwellen langsam an und ab (LFO, Schwebung, bei Soft Strings etwa 9 dB alle 0,9 s).
+    // Springt die Schleife mitten in dieses Muster, klingt es wie neu angespielt (Meldung Thomas, 26.12.2026).
+    // Darum zuerst Start und Ende so wählen, dass die Hüllkurve davor gleich verläuft (in dB, Blöcke zu 20 ms),
+    // dann den Start auf die Probe genau an die Wellenform anpassen.
+    long fadeBlocks = (fade + block - 1) / block;
+    long pattern = w.rate * 12 / 10 / block;  // 1,2 s Muster
+    if (pattern < 2 * fadeBlocks) pattern = 2 * fadeBlocks;
+    long ub0 = (usableStart + block - 1) / block, ub1 = usableEnd / block;
+    if (pattern > (ub1 - ub0) / 3) pattern = (ub1 - ub0) / 3;
+    if (pattern < fadeBlocks) pattern = fadeBlocks;
+    float *level = malloc(sizeof(float) * blocks);
+    for (long b = 0; b < blocks; b++) level[b] = 20 * log10f(env[b] + 1e-6f);
+    long reach = w.rate * 2 / block;  // Start und Ende je bis 2 s verschieben
+    long minLoop = w.rate * 3 / 2 / block;  // Schleife mindestens 1,5 s, wenn möglich
+    if (minLoop > (ub1 - ub0) / 2) minLoop = (ub1 - ub0) / 2;
+    double bestScore = 1e9;
+    long bestSB = ub0 + pattern, bestEB = ub1;
+    for (long eb = ub1; eb >= ub1 - reach && eb > ub0 + pattern; eb--) {
+        for (long sb = ub0 + pattern; sb <= ub0 + pattern + reach && sb + minLoop <= eb; sb++) {
+            double diff = 0;
+            for (long i = 1; i <= pattern; i++) diff += fabs(level[sb - i] - level[eb - i]);
+            // Mittlere Abweichung in dB; längere Schleifen leicht bevorzugt.
+            double score = diff / pattern + 0.2 * (double)(ub1 - eb + sb - ub0 - pattern) / reach;
+            if (score < bestScore) { bestScore = score; bestSB = sb; bestEB = eb; }
         }
     }
-    // Fein: ±8 Frames um den besten Start, alle Proben.
-    long coarseS = bestS;
-    best = -2;
-    for (long s = coarseS - 8; s <= coarseS + 8; s++) {
-        if (s - fade < 0) continue;
-        double r = correlation(&w, s - fade, bestE - fade, fade, 1);
+    long e = bestEB * block;
+    if (e > usableEnd) e = usableEnd;
+    long s0 = bestSB * block;
+    // Fein: Start ±1 Block um die beste Stelle, zuerst jede 2. Probe, dann ±2 Proben genau.
+    double best = -2;
+    long bestS = s0;
+    for (long s = s0 - block; s <= s0 + block; s += 2) {
+        if (s - fade < 0 || s >= e) continue;
+        double r = correlation(&w, s - fade, e - fade, fade, 2);
         if (r > best) { best = r; bestS = s; }
     }
+    long coarseS = bestS;
+    best = -2;
+    for (long s = coarseS - 2; s <= coarseS + 2; s++) {
+        if (s - fade < 0 || s >= e) continue;
+        double r = correlation(&w, s - fade, e - fade, fade, 1);
+        if (r > best) { best = r; bestS = s; }
+    }
+    fprintf(stderr, "Hüllkurve: %.2f dB Abweichung über %.1f s\n", bestScore, pattern * (double)block / w.rate);
     // Überblendung: gut korrelierte Teile linear, sonst mit gleicher Leistung.
-    long s = bestS, e = bestE;
+    long s = bestS;
     for (long i = 0; i < fade; i++) {
         double t = (double)i / fade, out, in;
         if (best > 0.7) { out = 1 - t; in = t; }

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-26T08:52:56Z",
+  "generated": "2026-12-26T10:06:03Z",
   "categories": [
     {
       "id": "piano",
@@ -541,7 +541,7 @@
     },
     {
       "id": "soft-strings",
-      "version": 2,
+      "version": 3,
       "name": {
         "de": "Sanfte Synth-Strings",
         "en": "Soft Strings",
@@ -555,10 +555,10 @@
       "main": "Soft_Strings.sfz",
       "license": "CC0-1.0",
       "credit": "Analog synth renderings by User1362, CC0, https://github.com/User1362/cc0-obxf-multisamples",
-      "file": "packages/soft-strings-2.zip",
-      "size": 3102017,
-      "unpacked_size": 3105870,
-      "sha256": "4d53c128a0064b3dbadf0a920444de897db51665c2ecc0fe1cf593842a6e6e65",
+      "file": "packages/soft-strings-3.zip",
+      "size": 3099997,
+      "unpacked_size": 3103854,
+      "sha256": "0f51428a209a3d1e4d97deddfdf63483f1693e73b480bc8842d410ed6abeaa1c",
       "files": 8,
       "source": {
         "repo": "User1362/cc0-obxf-multisamples",
@@ -593,7 +593,7 @@
     },
     {
       "id": "stringesque",
-      "version": 2,
+      "version": 3,
       "name": {
         "de": "Stringesque",
         "en": "Stringesque",
@@ -607,10 +607,10 @@
       "main": "Stringesque.sfz",
       "license": "CC0-1.0",
       "credit": "Analog synth renderings by User1362, CC0, https://github.com/User1362/cc0-obxf-multisamples",
-      "file": "packages/stringesque-2.zip",
-      "size": 4078312,
-      "unpacked_size": 4082208,
-      "sha256": "dab00ab18dc75995cbb39c11dd02991284c2131498fe6339c7ccde59d18b0151",
+      "file": "packages/stringesque-3.zip",
+      "size": 4078527,
+      "unpacked_size": 4082425,
+      "sha256": "282af12c5601ca4b4efb638874722e5d8b84fc61d498af12e6aa1f02223e9d8e",
       "files": 8,
       "source": {
         "repo": "User1362/cc0-obxf-multisamples",
@@ -619,7 +619,7 @@
     },
     {
       "id": "string-section-large",
-      "version": 2,
+      "version": 3,
       "name": {
         "de": "Grosse Synth-Streicher",
         "en": "Large Synth Strings",
@@ -633,10 +633,10 @@
       "main": "String_Section_Large.sfz",
       "license": "CC0-1.0",
       "credit": "Analog synth renderings by User1362, CC0, https://github.com/User1362/cc0-obxf-multisamples",
-      "file": "packages/string-section-large-2.zip",
-      "size": 3206370,
-      "unpacked_size": 3210057,
-      "sha256": "4093ed4471e6fc244d37fbc097444ea3e430ba6d91c609839fac7b85559e75b8",
+      "file": "packages/string-section-large-3.zip",
+      "size": 3214121,
+      "unpacked_size": 3217805,
+      "sha256": "4b3f417c92e21470d767787913f46d2b3c751a15e09a47d5b4d796697d68d6aa",
       "files": 8,
       "source": {
         "repo": "User1362/cc0-obxf-multisamples",

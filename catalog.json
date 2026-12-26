@@ -641,7 +641,7 @@
     },
     {
       "id": "soft-strings",
-      "version": 2,
+      "version": 3,
       "name": {
         "de": "Sanfte Synth-Strings",
         "en": "Soft Strings",
@@ -669,7 +669,7 @@
         ]
       },
       "autoloop": {
-        "crossfade": 0.4
+        "crossfade": 0.9
       },
       "main": "Soft_Strings.sfz",
       "license": "CC0-1.0",
@@ -713,7 +713,7 @@
     },
     {
       "id": "stringesque",
-      "version": 2,
+      "version": 3,
       "name": {
         "de": "Stringesque",
         "en": "Stringesque",
@@ -741,7 +741,7 @@
         ]
       },
       "autoloop": {
-        "crossfade": 0.4
+        "crossfade": 0.9
       },
       "main": "Stringesque.sfz",
       "license": "CC0-1.0",
@@ -749,7 +749,7 @@
     },
     {
       "id": "string-section-large",
-      "version": 2,
+      "version": 3,
       "name": {
         "de": "Grosse Synth-Streicher",
         "en": "Large Synth Strings",
@@ -777,7 +777,7 @@
         ]
       },
       "autoloop": {
-        "crossfade": 0.4
+        "crossfade": 0.9
       },
       "main": "String_Section_Large.sfz",
       "license": "CC0-1.0",
