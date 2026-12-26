@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lässt den Webserver die Pakete und manifest.json von GitHub holen.
 
-  python3 -I tools/deploy.py --site samples.example.com [--host sgtm] [--prune] [--dry-run]
+  python3 -I tools/deploy.py --site samples.example.com [--dir samples] [--host sgtm] [--prune] [--dry-run]
 
 Gedacht für Webspace mit eingeschränkter Shell (kein scp/sftp/rsync, keine Befehle direkt an ssh):
 Das Skript öffnet eine interaktive Sitzung (`ssh -tt`) und schickt nur einfache Befehle
@@ -53,11 +53,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--site", required=True, help="Domain-Ordner unter ~/web, z. B. samples.sgtm-apps.com")
     ap.add_argument("--host", default="sgtm", help="SSH-Host aus ~/.ssh/config")
+    ap.add_argument("--dir", default="", help="Unterordner in public_html, z. B. samples")
     ap.add_argument("--prune", action="store_true", help="ZIPs löschen, die nicht im Manifest stehen")
     ap.add_argument("--dry-run", action="store_true", help="nur anzeigen, was geschickt würde")
     a = ap.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9.-]+", a.site):
         sys.exit("Ungültiger Domain-Name")
+    if a.dir and not re.fullmatch(r"[A-Za-z0-9_-]+", a.dir):
+        sys.exit("Ungültiger Ordnername")
 
     commit = pushed_commit()
     manifest_path = os.path.join(ROOT, "manifest.json")
@@ -68,7 +71,7 @@ def main():
         print("Hinweis: lokales manifest.json weicht vom gepushten ab, verwendet wird der gepushte Stand.")
     manifest = json.loads(local.stdout)
 
-    root = f"web/{a.site}/public_html"
+    root = f"web/{a.site}/public_html" + (f"/{a.dir}" if a.dir else "")
     out = shell(a.host, [f"ls -1 web/{a.site}", f"ls -1 {root}/packages"])
     # Nur eine eigene Zeile «public_html» zählt; der Ordnername steht auch im Echo des Befehls.
     if "public_html" not in output_lines(out):
