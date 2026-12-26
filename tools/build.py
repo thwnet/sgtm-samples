@@ -11,6 +11,8 @@ Quellen kommen von einem festen Stand und bleiben in cache/:
   {"url", "sha256"}                  Archiv (.tar.xz, .tar.gz, .zip) von einer festen Adresse, Prüfsumme Pflicht
 Ergebnis in dist/: packages/<id>-<version>.zip und manifest.json.
 WAV wird mit `flac` nach FLAC gewandelt, die .sfz-Verweise werden angepasst.
+Mit "autoloop": {"crossfade": 0.4} im Paket bekommt jedes Sample der Haupt-SFZ eine Schleife mit
+Überblendung (tools/autoloop.c), für gehaltene Klänge, deren Samples sonst nach ein paar Sekunden enden.
 """
 import fnmatch
 import hashlib
@@ -217,6 +219,66 @@ def sfz_references(sfz_path):
     return refs
 
 
+AUTOLOOP_SRC = os.path.join(ROOT, "tools", "autoloop.c")
+AUTOLOOP_BIN = os.path.join(CACHE, "autoloop")
+
+
+def autoloop_tool():
+    """Baut tools/autoloop.c nach cache/autoloop, wenn nötig."""
+    if not os.path.exists(AUTOLOOP_BIN) or os.path.getmtime(AUTOLOOP_BIN) < os.path.getmtime(AUTOLOOP_SRC):
+        os.makedirs(CACHE, exist_ok=True)
+        subprocess.run(["cc", "-O2", "-o", AUTOLOOP_BIN, AUTOLOOP_SRC, "-lm"], check=True)
+    return AUTOLOOP_BIN
+
+
+def loop_sample(path, crossfade):
+    """Schleife mit Überblendung in ein FLAC rechnen. Gibt (start, ende exklusiv, korrelation, rate) zurück."""
+    tool = autoloop_tool()
+    wav_in, wav_out = path + ".in.wav", path + ".out.wav"
+    try:
+        subprocess.run(["flac", "-s", "-d", "-f", "-o", wav_in, path], check=True)
+        r = subprocess.run([tool, wav_in, wav_out, str(crossfade)], capture_output=True, text=True)
+        if r.returncode != 0:
+            sys.exit(f"autoloop: {r.stderr.strip()}")
+        start, end, corr = r.stdout.split()
+        subprocess.run(["flac", "-s", "--best", "-f", "-o", path, wav_out], check=True)
+        rate = int(subprocess.run(["metaflac", "--show-sample-rate", path], capture_output=True, text=True, check=True).stdout)
+        return int(start), int(end), float(corr), rate
+    finally:
+        for p in (wav_in, wav_out):
+            if os.path.exists(p):
+                os.remove(p)
+
+
+def apply_autoloop(main, crossfade):
+    """Jedes Sample der Haupt-SFZ bekommt eine Schleife; hinter jede `sample=`-Zeile kommen loop_mode, loop_start, loop_end."""
+    root = os.path.dirname(main)
+    done = {}
+    out = []
+    default_path = ""
+    for line in open(main, encoding="utf-8", errors="replace").read().split("\n"):
+        code = line.split("//", 1)[0]
+        if INCLUDE_RE.match(code) or DEFINE_RE.match(code):
+            sys.exit(f"autoloop kann noch kein #include/#define: {main}")
+        extra = ""
+        for key, value in SAMPLE_RE.findall(code):
+            value = value.strip().replace("\\", "/")
+            if key == "default_path":
+                default_path = value
+            elif not value.startswith("*"):
+                path = os.path.normpath(os.path.join(root, default_path + value))
+                if path not in done:
+                    done[path] = loop_sample(path, crossfade)
+                    s, e, corr, rate = done[path]
+                    note = "" if (e - s) / rate >= 1 else "  (kurz!)"
+                    print(f"  Schleife {os.path.basename(path)}: {s / rate:.2f}–{e / rate:.2f} s, Korrelation {corr:.2f}{note}")
+                s, e, _, _ = done[path]
+                extra += f"\nloop_mode=loop_continuous loop_start={s} loop_end={e - 1}"
+        out.append(line + extra)
+    open(main, "w", encoding="utf-8").write("\n".join(out))
+    return len(done)
+
+
 def stage_package(pkg):
     src = pkg["source"]
     repo_dir, sub = source_dir(src)
@@ -267,6 +329,9 @@ def stage_package(pkg):
     main = os.path.join(stage, pkg["main"])
     if not os.path.exists(main):
         sys.exit(f"{pkg['id']}: Haupt-SFZ fehlt: {pkg['main']}")
+    if "autoloop" in pkg:
+        n = apply_autoloop(main, pkg["autoloop"].get("crossfade", 0.4))
+        print(f"  {n} Samples mit Schleife")
 
     # Jedes Sample, das die Haupt-SFZ (mit #include) braucht, muss da sein
     missing = []

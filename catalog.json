@@ -333,7 +333,7 @@
     },
     {
       "id": "violin-ensemble",
-      "version": 1,
+      "version": 2,
       "name": {
         "de": "Violinen",
         "en": "Violin Section",
@@ -361,13 +361,16 @@
           "LICENSE"
         ]
       },
+      "autoloop": {
+        "crossfade": 0.5
+      },
       "main": "ViolinEnsSusVib.sfz",
       "license": "CC0-1.0",
       "credit": "Versilian Studios Chamber Orchestra 2 Community Edition, CC0, https://github.com/sgossner/VSCO-2-CE"
     },
     {
       "id": "viola-ensemble",
-      "version": 1,
+      "version": 2,
       "name": {
         "de": "Bratschen",
         "en": "Viola Section",
@@ -395,13 +398,16 @@
           "LICENSE"
         ]
       },
+      "autoloop": {
+        "crossfade": 0.5
+      },
       "main": "ViolaEnsSusVib.sfz",
       "license": "CC0-1.0",
       "credit": "Versilian Studios Chamber Orchestra 2 Community Edition, CC0, https://github.com/sgossner/VSCO-2-CE"
     },
     {
       "id": "cello-ensemble",
-      "version": 1,
+      "version": 2,
       "name": {
         "de": "Celli",
         "en": "Cello Section",
@@ -428,6 +434,9 @@
         "license_files": [
           "LICENSE"
         ]
+      },
+      "autoloop": {
+        "crossfade": 0.5
       },
       "main": "CelloEnsSusVib.sfz",
       "license": "CC0-1.0",
@@ -596,7 +605,7 @@
     },
     {
       "id": "string-machine",
-      "version": 1,
+      "version": 2,
       "name": {
         "de": "String Machine",
         "en": "String Machine",
@@ -623,13 +632,16 @@
           "LICENSE"
         ]
       },
+      "autoloop": {
+        "crossfade": 0.4
+      },
       "main": "String_Machine.sfz",
       "license": "CC0-1.0",
       "credit": "Analog synth renderings by User1362, CC0, https://github.com/User1362/cc0-obxf-multisamples"
     },
     {
       "id": "soft-strings",
-      "version": 1,
+      "version": 2,
       "name": {
         "de": "Sanfte Synth-Strings",
         "en": "Soft Strings",
@@ -656,13 +668,16 @@
           "LICENSE"
         ]
       },
+      "autoloop": {
+        "crossfade": 0.4
+      },
       "main": "Soft_Strings.sfz",
       "license": "CC0-1.0",
       "credit": "Analog synth renderings by User1362, CC0, https://github.com/User1362/cc0-obxf-multisamples"
     },
     {
       "id": "gentle-synth-ensemble",
-      "version": 1,
+      "version": 2,
       "name": {
         "de": "Sanftes Synth-Ensemble",
         "en": "Gentle Synth Ensemble",
@@ -689,13 +704,16 @@
           "LICENSE"
         ]
       },
+      "autoloop": {
+        "crossfade": 0.4
+      },
       "main": "Gentle_Synthy_Ensemble.sfz",
       "license": "CC0-1.0",
       "credit": "Analog synth renderings by User1362, CC0, https://github.com/User1362/cc0-obxf-multisamples"
     },
     {
       "id": "stringesque",
-      "version": 1,
+      "version": 2,
       "name": {
         "de": "Stringesque",
         "en": "Stringesque",
@@ -722,13 +740,16 @@
           "LICENSE"
         ]
       },
+      "autoloop": {
+        "crossfade": 0.4
+      },
       "main": "Stringesque.sfz",
       "license": "CC0-1.0",
       "credit": "Analog synth renderings by User1362, CC0, https://github.com/User1362/cc0-obxf-multisamples"
     },
     {
       "id": "string-section-large",
-      "version": 1,
+      "version": 2,
       "name": {
         "de": "Grosse Synth-Streicher",
         "en": "Large Synth Strings",
@@ -754,6 +775,9 @@
         "license_files": [
           "LICENSE"
         ]
+      },
+      "autoloop": {
+        "crossfade": 0.4
       },
       "main": "String_Section_Large.sfz",
       "license": "CC0-1.0",

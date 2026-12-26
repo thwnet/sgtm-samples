@@ -13,6 +13,9 @@ und auf dem Webserver der Apps.
 2. **Bauen:** `python3 -I tools/build.py` holt die Quellen nach `cache/`, wandelt WAV in FLAC,
    prüft, dass jede `.sfz` alle Samples findet, und schreibt `dist/packages/<id>-<version>.zip`
    und `dist/manifest.json`.
+   Steht im Paket `"autoloop": {"crossfade": 0.4}`, bekommt jedes Sample der Haupt-SFZ eine Schleife mit
+   Überblendung (`tools/autoloop.c`, baut sich selbst nach `cache/`): für gehaltene Klänge ohne Schleife,
+   die sonst nach ein paar Sekunden verstummen. Der Build zeigt pro Sample Lage und Korrelation der Schleife.
 3. **Veröffentlichen:** `python3 -I tools/publish.py` legt für jede neue Paketversion einen Release
    `<id>-v<version>` mit der ZIP an und kopiert `manifest.json` in den Hauptordner.
    Committen und pushen.

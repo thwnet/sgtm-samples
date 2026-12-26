@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-26T01:48:56Z",
+  "generated": "2026-12-26T08:52:56Z",
   "categories": [
     {
       "id": "piano",
@@ -307,7 +307,7 @@
     },
     {
       "id": "violin-ensemble",
-      "version": 1,
+      "version": 2,
       "name": {
         "de": "Violinen",
         "en": "Violin Section",
@@ -321,10 +321,10 @@
       "main": "ViolinEnsSusVib.sfz",
       "license": "CC0-1.0",
       "credit": "Versilian Studios Chamber Orchestra 2 Community Edition, CC0, https://github.com/sgossner/VSCO-2-CE",
-      "file": "packages/violin-ensemble-1.zip",
-      "size": 17922893,
-      "unpacked_size": 17924036,
-      "sha256": "050d76a40e22c36b119538ffa12db6e7e4c2ef83363376c7b057a5ce7ab73b9c",
+      "file": "packages/violin-ensemble-2.zip",
+      "size": 17939092,
+      "unpacked_size": 17941282,
+      "sha256": "fb7c7002767d2d19d504a7bc609093b389c43ec0369a8f1be713e5b86ef012be",
       "files": 25,
       "source": {
         "repo": "sgossner/VSCO-2-CE",
@@ -333,7 +333,7 @@
     },
     {
       "id": "viola-ensemble",
-      "version": 1,
+      "version": 2,
       "name": {
         "de": "Bratschen",
         "en": "Viola Section",
@@ -347,10 +347,10 @@
       "main": "ViolaEnsSusVib.sfz",
       "license": "CC0-1.0",
       "credit": "Versilian Studios Chamber Orchestra 2 Community Edition, CC0, https://github.com/sgossner/VSCO-2-CE",
-      "file": "packages/viola-ensemble-1.zip",
-      "size": 41653842,
-      "unpacked_size": 41654508,
-      "sha256": "4f5f33c35ce39e2d2ef32fd743731cf72f1b62f38c648664184859a338a84d74",
+      "file": "packages/viola-ensemble-2.zip",
+      "size": 41706636,
+      "unpacked_size": 41708549,
+      "sha256": "4f0f7614e337a2281a057108905dfdfb60e1402edb10b58db9a52ce3b931fe49",
       "files": 29,
       "source": {
         "repo": "sgossner/VSCO-2-CE",
@@ -359,7 +359,7 @@
     },
     {
       "id": "cello-ensemble",
-      "version": 1,
+      "version": 2,
       "name": {
         "de": "Celli",
         "en": "Cello Section",
@@ -373,10 +373,10 @@
       "main": "CelloEnsSusVib.sfz",
       "license": "CC0-1.0",
       "credit": "Versilian Studios Chamber Orchestra 2 Community Edition, CC0, https://github.com/sgossner/VSCO-2-CE",
-      "file": "packages/cello-ensemble-1.zip",
-      "size": 40678154,
-      "unpacked_size": 40678962,
-      "sha256": "35d060a8480bd0f82248a405503c51de91fafafc2451f59ac370faa5f66d3d40",
+      "file": "packages/cello-ensemble-2.zip",
+      "size": 40715789,
+      "unpacked_size": 40717896,
+      "sha256": "3af0206aab1ac1143ade104cd74a4f55aa918dd543bd0efa571b986811b05c38",
       "files": 30,
       "source": {
         "repo": "sgossner/VSCO-2-CE",
@@ -515,7 +515,7 @@
     },
     {
       "id": "string-machine",
-      "version": 1,
+      "version": 2,
       "name": {
         "de": "String Machine",
         "en": "String Machine",
@@ -529,10 +529,10 @@
       "main": "String_Machine.sfz",
       "license": "CC0-1.0",
       "credit": "Analog synth renderings by User1362, CC0, https://github.com/User1362/cc0-obxf-multisamples",
-      "file": "packages/string-machine-1.zip",
-      "size": 2452050,
-      "unpacked_size": 2455659,
-      "sha256": "a11a24a6cf6fea60c478bfa717703088d7291668c3b3b0f6734f077770220632",
+      "file": "packages/string-machine-2.zip",
+      "size": 2392758,
+      "unpacked_size": 2396590,
+      "sha256": "7e40772cb6be133f6c612b08d8636c338b632cbccb573cb8de2cadea9f62b717",
       "files": 8,
       "source": {
         "repo": "User1362/cc0-obxf-multisamples",
@@ -541,7 +541,7 @@
     },
     {
       "id": "soft-strings",
-      "version": 1,
+      "version": 2,
       "name": {
         "de": "Sanfte Synth-Strings",
         "en": "Soft Strings",
@@ -555,10 +555,10 @@
       "main": "Soft_Strings.sfz",
       "license": "CC0-1.0",
       "credit": "Analog synth renderings by User1362, CC0, https://github.com/User1362/cc0-obxf-multisamples",
-      "file": "packages/soft-strings-1.zip",
-      "size": 3082422,
-      "unpacked_size": 3086058,
-      "sha256": "10c2d69d4142d23ac4dbac1bcb0f889d1967bd14f3996688abf3ed7cdafafa6f",
+      "file": "packages/soft-strings-2.zip",
+      "size": 3102017,
+      "unpacked_size": 3105870,
+      "sha256": "4d53c128a0064b3dbadf0a920444de897db51665c2ecc0fe1cf593842a6e6e65",
       "files": 8,
       "source": {
         "repo": "User1362/cc0-obxf-multisamples",
@@ -567,7 +567,7 @@
     },
     {
       "id": "gentle-synth-ensemble",
-      "version": 1,
+      "version": 2,
       "name": {
         "de": "Sanftes Synth-Ensemble",
         "en": "Gentle Synth Ensemble",
@@ -581,10 +581,10 @@
       "main": "Gentle_Synthy_Ensemble.sfz",
       "license": "CC0-1.0",
       "credit": "Analog synth renderings by User1362, CC0, https://github.com/User1362/cc0-obxf-multisamples",
-      "file": "packages/gentle-synth-ensemble-1.zip",
-      "size": 3344172,
-      "unpacked_size": 3347607,
-      "sha256": "17de400156f506b91549f46b5046d1c04a576dcfe42e504c7a325df77d0cb6b0",
+      "file": "packages/gentle-synth-ensemble-2.zip",
+      "size": 3343239,
+      "unpacked_size": 3346899,
+      "sha256": "bf08836a96ee5c04a462f017c5f236e6fe76e8b158b9c888f79f64839f32e0bc",
       "files": 8,
       "source": {
         "repo": "User1362/cc0-obxf-multisamples",
@@ -593,7 +593,7 @@
     },
     {
       "id": "stringesque",
-      "version": 1,
+      "version": 2,
       "name": {
         "de": "Stringesque",
         "en": "Stringesque",
@@ -607,10 +607,10 @@
       "main": "Stringesque.sfz",
       "license": "CC0-1.0",
       "credit": "Analog synth renderings by User1362, CC0, https://github.com/User1362/cc0-obxf-multisamples",
-      "file": "packages/stringesque-1.zip",
-      "size": 4215958,
-      "unpacked_size": 4219630,
-      "sha256": "61af95fae80907c63b171c5ee19e704e28a3181ee314425d1d6ef5184ce8fcce",
+      "file": "packages/stringesque-2.zip",
+      "size": 4078312,
+      "unpacked_size": 4082208,
+      "sha256": "dab00ab18dc75995cbb39c11dd02991284c2131498fe6339c7ccde59d18b0151",
       "files": 8,
       "source": {
         "repo": "User1362/cc0-obxf-multisamples",
@@ -619,7 +619,7 @@
     },
     {
       "id": "string-section-large",
-      "version": 1,
+      "version": 2,
       "name": {
         "de": "Grosse Synth-Streicher",
         "en": "Large Synth Strings",
@@ -633,10 +633,10 @@
       "main": "String_Section_Large.sfz",
       "license": "CC0-1.0",
       "credit": "Analog synth renderings by User1362, CC0, https://github.com/User1362/cc0-obxf-multisamples",
-      "file": "packages/string-section-large-1.zip",
-      "size": 3264108,
-      "unpacked_size": 3267570,
-      "sha256": "5088231dcc90ef3f160ff8d3353437bd86be40228686bab12da22e6acddd42a7",
+      "file": "packages/string-section-large-2.zip",
+      "size": 3206370,
+      "unpacked_size": 3210057,
+      "sha256": "4093ed4471e6fc244d37fbc097444ea3e430ba6d91c609839fac7b85559e75b8",
       "files": 8,
       "source": {
         "repo": "User1362/cc0-obxf-multisamples",
