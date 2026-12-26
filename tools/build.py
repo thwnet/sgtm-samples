@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+"""Baut aus catalog.json die Pakete (ZIP) und manifest.json.
+
+  python3 -I tools/build.py            # alle Pakete
+  python3 -I tools/build.py tine-ep-77 # nur einzelne (manifest enthält trotzdem alle schon gebauten)
+
+Quellen werden als Tarball eines festen Commits von GitHub geholt und in cache/ behalten.
+Ergebnis in dist/: packages/<id>-<version>.zip und manifest.json.
+WAV wird mit `flac` nach FLAC gewandelt, die .sfz-Verweise werden angepasst.
+"""
+import fnmatch
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import urllib.request
+import zipfile
+from datetime import datetime, timezone
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CACHE = os.path.join(ROOT, "cache")
+DIST = os.path.join(ROOT, "dist")
+PACKAGES = os.path.join(DIST, "packages")
+ZIP_TIME = (1980, 1, 1, 0, 0, 0)
+AUDIO = (".flac", ".wav", ".ogg", ".aif", ".aiff")
+
+
+def fetch_source(repo, commit):
+    """Holt den Tarball eines Commits und entpackt ihn, gibt den Quellordner zurück."""
+    os.makedirs(CACHE, exist_ok=True)
+    key = repo.replace("/", "__") + "-" + commit[:12]
+    folder = os.path.join(CACHE, key)
+    if os.path.isdir(folder):
+        return folder
+    tarball = folder + ".tar.gz"
+    if not os.path.exists(tarball):
+        url = f"https://codeload.github.com/{repo}/tar.gz/{commit}"
+        print(f"  lade {url}")
+        with urllib.request.urlopen(url) as r, open(tarball + ".part", "wb") as f:
+            shutil.copyfileobj(r, f)
+        os.rename(tarball + ".part", tarball)
+    tmp = folder + ".part"
+    shutil.rmtree(tmp, ignore_errors=True)
+    os.makedirs(tmp)
+    with tarfile.open(tarball) as t:
+        t.extractall(tmp, filter="data")
+    inner = os.listdir(tmp)
+    if len(inner) != 1:
+        sys.exit(f"Unerwarteter Tarball-Aufbau: {inner}")
+    os.rename(os.path.join(tmp, inner[0]), folder)
+    os.rmdir(tmp)
+    return folder
+
+
+def matches(rel, patterns):
+    name = os.path.basename(rel)
+    return any(fnmatch.fnmatch(name, p) or fnmatch.fnmatch(rel, p) for p in patterns)
+
+
+SAMPLE_RE = re.compile(r"\b(sample|default_path)=(.+?)(?=\s+[A-Za-z0-9_]+=|\s*<|\s*$)")
+
+
+def sfz_references(sfz_path):
+    """Liefert alle Sample-Pfade einer .sfz-Datei, relativ zu ihrem Ordner (ohne #include)."""
+    refs = []
+    default_path = ""
+    with open(sfz_path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            line = line.split("//", 1)[0]
+            for key, value in SAMPLE_RE.findall(line):
+                value = value.strip().replace("\\", "/")
+                if key == "default_path":
+                    default_path = value
+                elif not value.startswith("*"):  # *sine, *noise usw. sind eingebaut
+                    refs.append(os.path.normpath(default_path + value))
+    return refs
+
+
+def stage_package(pkg):
+    src = pkg["source"]
+    repo_dir = fetch_source(src["repo"], src["commit"])
+    base = os.path.join(repo_dir, src.get("path", ""))
+    if not os.path.isdir(base):
+        sys.exit(f"{pkg['id']}: Pfad fehlt in der Quelle: {src.get('path')}")
+
+    stage = os.path.join(DIST, "stage", pkg["id"])
+    shutil.rmtree(stage, ignore_errors=True)
+    os.makedirs(stage)
+
+    for dirpath, _, files in os.walk(base):
+        for name in files:
+            full = os.path.join(dirpath, name)
+            rel = os.path.relpath(full, base)
+            if matches(rel, src["include"]):
+                dest = os.path.join(stage, rel)
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                shutil.copy2(full, dest)
+
+    for lic in src.get("license_files", []):
+        p = os.path.join(repo_dir, lic)
+        if os.path.exists(p):
+            shutil.copy2(p, os.path.join(stage, "SOURCE-" + os.path.basename(lic)))
+
+    # WAV -> FLAC
+    wavs = [os.path.join(d, n) for d, _, fs in os.walk(stage) for n in fs if n.lower().endswith(".wav")]
+    if wavs:
+        if not shutil.which("flac"):
+            sys.exit("flac fehlt (brew install flac)")
+        for w in wavs:
+            subprocess.run(["flac", "-s", "--best", "-f", "-o", w[:-4] + ".flac", w], check=True)
+            os.remove(w)
+        for d, _, fs in os.walk(stage):
+            for n in fs:
+                if n.lower().endswith(".sfz"):
+                    p = os.path.join(d, n)
+                    text = open(p, encoding="utf-8", errors="replace").read()
+                    open(p, "w", encoding="utf-8").write(re.sub(r"\.wav\b", ".flac", text, flags=re.I))
+
+    main = os.path.join(stage, pkg["main"])
+    if not os.path.exists(main):
+        sys.exit(f"{pkg['id']}: Haupt-SFZ fehlt: {pkg['main']}")
+
+    # Jedes referenzierte Sample muss da sein
+    missing = []
+    used = set()
+    for d, _, fs in os.walk(stage):
+        for n in fs:
+            if n.lower().endswith(".sfz"):
+                sfz = os.path.join(d, n)
+                for ref in sfz_references(sfz):
+                    target = os.path.normpath(os.path.join(d, ref))
+                    used.add(target)
+                    if not os.path.exists(target):
+                        missing.append(f"{os.path.relpath(sfz, stage)} -> {ref}")
+    if missing:
+        sys.exit(f"{pkg['id']}: {len(missing)} Samples fehlen, z. B.\n  " + "\n  ".join(missing[:10]))
+    unused = [os.path.relpath(os.path.join(d, n), stage) for d, _, fs in os.walk(stage) for n in fs
+              if n.lower().endswith(AUDIO) and os.path.normpath(os.path.join(d, n)) not in used]
+    if unused:
+        print(f"  Hinweis: {len(unused)} Audiodateien werden von keiner .sfz benutzt (z. B. {unused[0]})")
+
+    info = {k: pkg[k] for k in ("id", "version", "name", "category", "main", "license", "credit")}
+    info["source"] = {"repo": src["repo"], "commit": src["commit"]}
+    with open(os.path.join(stage, "package.json"), "w", encoding="utf-8") as f:
+        json.dump(info, f, ensure_ascii=False, indent=2)
+    return stage
+
+
+def write_zip(stage, pkg):
+    os.makedirs(PACKAGES, exist_ok=True)
+    name = f"{pkg['id']}-{pkg['version']}.zip"
+    out = os.path.join(PACKAGES, name)
+    files = sorted(os.path.relpath(os.path.join(d, n), stage) for d, _, fs in os.walk(stage) for n in fs)
+    unpacked = 0
+    with zipfile.ZipFile(out + ".part", "w") as z:
+        for rel in files:
+            full = os.path.join(stage, rel)
+            data = open(full, "rb").read()
+            unpacked += len(data)
+            zi = zipfile.ZipInfo(f"{pkg['id']}/{rel}", ZIP_TIME)
+            zi.external_attr = 0o644 << 16
+            zi.compress_type = zipfile.ZIP_STORED if rel.lower().endswith(AUDIO) else zipfile.ZIP_DEFLATED
+            z.writestr(zi, data)
+    os.replace(out + ".part", out)
+    h = hashlib.sha256(open(out, "rb").read()).hexdigest()
+    return {"file": f"packages/{name}", "size": os.path.getsize(out), "unpacked_size": unpacked,
+            "sha256": h, "files": len(files)}
+
+
+def main():
+    catalog = json.load(open(os.path.join(ROOT, "catalog.json"), encoding="utf-8"))
+    wanted = set(sys.argv[1:])
+    ids = [p["id"] for p in catalog["packages"]]
+    if len(ids) != len(set(ids)):
+        sys.exit("Doppelte id in catalog.json")
+    unknown = wanted - set(ids)
+    if unknown:
+        sys.exit(f"Unbekannt: {', '.join(sorted(unknown))}")
+
+    manifest_path = os.path.join(DIST, "manifest.json")
+    old = {}
+    if os.path.exists(manifest_path):
+        old = {p["id"]: p for p in json.load(open(manifest_path, encoding="utf-8"))["packages"]}
+
+    entries = []
+    for pkg in catalog["packages"]:
+        zip_name = os.path.join(PACKAGES, f"{pkg['id']}-{pkg['version']}.zip")
+        if wanted and pkg["id"] not in wanted:
+            prev = old.get(pkg["id"])
+            if prev and prev["version"] == pkg["version"] and os.path.exists(zip_name):
+                entries.append(prev)
+            continue
+        print(f"{pkg['id']} v{pkg['version']}")
+        stage = stage_package(pkg)
+        z = write_zip(stage, pkg)
+        print(f"  {z['files']} Dateien, ZIP {z['size'] / 1e6:.1f} MB, entpackt {z['unpacked_size'] / 1e6:.1f} MB")
+        entry = {k: pkg[k] for k in ("id", "version", "name", "category", "apps", "main", "license", "credit")}
+        entry.update(z)
+        entry["source"] = {"repo": pkg["source"]["repo"], "commit": pkg["source"]["commit"]}
+        entries.append(entry)
+
+    manifest = {
+        "format": 1,
+        "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "packages": entries,
+    }
+    with open(manifest_path, "w", encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    total = sum(e["size"] for e in entries)
+    print(f"manifest.json: {len(entries)} Pakete, zusammen {total / 1e6:.1f} MB")
+
+
+if __name__ == "__main__":
+    main()

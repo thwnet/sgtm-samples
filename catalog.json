@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "packages": [
+    {
+      "id": "tine-ep-77",
+      "version": 1,
+      "name": {
+        "de": "Tine-E-Piano 77",
+        "en": "Tine E-Piano 77",
+        "it": "Piano elettrico a lamelle 77",
+        "es": "Piano eléctrico de láminas 77"
+      },
+      "category": "epiano",
+      "apps": ["ns4-buddy"],
+      "source": {
+        "repo": "sfzinstruments/jlearman.jRhodes3c",
+        "commit": "a61459a0cbf9c8f20d269b68693c656ff352de78",
+        "path": "jRhodes3c-looped-flac-sfz",
+        "include": ["_jRhodes-stereo-looped.sfz", "*-stereo.flac", "README.txt"],
+        "license_files": ["LICENSE", "README.md"]
+      },
+      "main": "_jRhodes-stereo-looped.sfz",
+      "license": "CC-BY-4.0",
+      "credit": "jRhodes3c by Jeff Learman, CC BY 4.0, https://github.com/sfzinstruments/jlearman.jRhodes3c"
+    },
+    {
+      "id": "electric-grand",
+      "version": 1,
+      "name": {
+        "de": "Electric Grand",
+        "en": "Electric Grand",
+        "it": "Electric Grand",
+        "es": "Electric Grand"
+      },
+      "category": "epiano",
+      "apps": ["ns4-buddy"],
+      "source": {
+        "repo": "sfzinstruments/GregSullivan.E-Pianos",
+        "commit": "8c3e581acda3594b553948ff0222d4f84a698376",
+        "path": "CP80",
+        "include": ["*.sfz", "*.flac"],
+        "license_files": ["LICENSE", "README.md"]
+      },
+      "main": "CP80.sfz",
+      "license": "CC-BY-3.0",
+      "credit": "Electric Grand Piano samples by Greg Sullivan, SFZ mapping by kinwie, CC BY 3.0, https://github.com/sfzinstruments/GregSullivan.E-Pianos"
+    },
+    {
+      "id": "reed-ep",
+      "version": 1,
+      "name": {
+        "de": "Reed-E-Piano",
+        "en": "Reed E-Piano",
+        "it": "Piano elettrico ad ancia",
+        "es": "Piano eléctrico de lengüeta"
+      },
+      "category": "epiano",
+      "apps": ["ns4-buddy"],
+      "source": {
+        "repo": "sfzinstruments/GregSullivan.E-Pianos",
+        "commit": "8c3e581acda3594b553948ff0222d4f84a698376",
+        "path": "Wurlitzer EP200",
+        "include": ["*.sfz", "*.flac"],
+        "license_files": ["LICENSE", "README.md"]
+      },
+      "main": "Wurlitzer EP200.sfz",
+      "license": "CC-BY-3.0",
+      "credit": "Electric Piano samples by Greg Sullivan, SFZ mapping by kinwie, CC BY 3.0, https://github.com/sfzinstruments/GregSullivan.E-Pianos"
+    },
+    {
+      "id": "pluck-reed-piano",
+      "version": 1,
+      "name": {
+        "de": "Zupf-Reed-Piano",
+        "en": "Plucked Reed Piano",
+        "it": "Piano ad ancia pizzicata",
+        "es": "Piano de lengüeta punteada"
+      },
+      "category": "epiano",
+      "apps": ["ns4-buddy"],
+      "source": {
+        "repo": "sfzinstruments/GregSullivan.E-Pianos",
+        "commit": "8c3e581acda3594b553948ff0222d4f84a698376",
+        "path": "Pianet T",
+        "include": ["*.sfz", "*.flac"],
+        "license_files": ["LICENSE", "README.md"]
+      },
+      "main": "Pianet T.sfz",
+      "license": "CC-BY-3.0",
+      "credit": "Electric Piano samples by Greg Sullivan, SFZ mapping by kinwie, CC BY 3.0, https://github.com/sfzinstruments/GregSullivan.E-Pianos"
+    }
+  ]
+}

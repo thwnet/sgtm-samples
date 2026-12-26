@@ -1,0 +1,44 @@
+# SGTM Samples
+
+Freie Sample-Instrumente (SFZ mit FLAC) für die Musiker-Apps von SGTM, zuerst NS4 Buddy.
+Die Apps laden ein Instrument erst, wenn jemand es wählt.
+
+Hier liegen nur Rezept und Werkzeuge. Die Samples selbst stehen als ZIP in den Releases
+und auf dem Webserver der Apps.
+
+## Ablauf
+
+1. **`catalog.json`** pflegen: pro Paket Quelle (GitHub-Repo und fester Commit), welche Dateien,
+   Haupt-SFZ, Lizenz und Namensnennung. Ändert sich der Inhalt eines Pakets, `version` erhöhen.
+2. **Bauen:** `python3 -I tools/build.py` holt die Quellen nach `cache/`, wandelt WAV in FLAC,
+   prüft, dass jede `.sfz` alle Samples findet, und schreibt `dist/packages/<id>-<version>.zip`
+   und `dist/manifest.json`.
+3. **Veröffentlichen:** `python3 -I tools/publish.py` legt für jede neue Paketversion einen Release
+   `<id>-v<version>` mit der ZIP an und kopiert `manifest.json` in den Hauptordner.
+   Committen und pushen.
+4. **Auf den Server:** `python3 -I tools/deploy.py --site <domain>` lässt den Webserver per `wget`
+   die neuen ZIPs und das Manifest holen und prüft die Grössen.
+
+## Was die App sieht
+
+```
+https://<domain>/manifest.json
+https://<domain>/packages/<id>-<version>.zip
+```
+
+`manifest.json` (Format 1) listet pro Paket: `id`, `version`, `name` (de, en, it, es), `category`,
+`apps`, `main` (Haupt-SFZ im ZIP), `license`, `credit`, `file` (relativ zum Manifest), `size`,
+`unpacked_size`, `sha256`, `files`, `source`.
+Im ZIP liegt alles unter `<id>/`, dazu `package.json` und die Lizenztexte der Quelle (`SOURCE-*`).
+Dateinamen mit Version ändern sich nie: neue Inhalte bekommen eine neue Version.
+
+## Regeln
+
+- Nur Samples mit Lizenz, die Weitergabe in Apps erlaubt (CC0, CC BY). Lizenz vorher lesen.
+- Bei CC BY gehört `credit` in die App (Lizenzseite).
+- Keine Markennamen in `name`. In `credit` nur, wo die Namensnennung es verlangt.
+
+## Lizenzen
+
+Die Werkzeuge in diesem Repo: MIT. Die Samples behalten ihre eigene Lizenz, siehe `catalog.json`
+und die `SOURCE-*`-Dateien in jedem Paket.
