@@ -177,6 +177,12 @@ def main():
     ids = [p["id"] for p in catalog["packages"]]
     if len(ids) != len(set(ids)):
         sys.exit("Doppelte id in catalog.json")
+    cat_ids = [c["id"] for c in catalog["categories"]]
+    if len(cat_ids) != len(set(cat_ids)):
+        sys.exit("Doppelte Kategorie in catalog.json")
+    wrong = [f"{p['id']}: {p['category']}" for p in catalog["packages"] if p["category"] not in cat_ids]
+    if wrong:
+        sys.exit("Unbekannte Kategorie: " + ", ".join(wrong))
     unknown = wanted - set(ids)
     if unknown:
         sys.exit(f"Unbekannt: {', '.join(sorted(unknown))}")
@@ -206,6 +212,7 @@ def main():
     manifest = {
         "format": 1,
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "categories": catalog["categories"],
         "packages": entries,
     }
     with open(manifest_path, "w", encoding="utf-8") as f:

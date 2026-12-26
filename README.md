@@ -26,7 +26,7 @@ https://<domain>/manifest.json
 https://<domain>/packages/<id>-<version>.zip
 ```
 
-`manifest.json` (Format 1) listet pro Paket: `id`, `version`, `name` (de, en, it, es), `category`,
+`manifest.json` (Format 1) enthält `categories` (feste Liste, Reihenfolge = Menü, die App blendet leere aus) und listet pro Paket: `id`, `version`, `name` (de, en, it, es), `category`,
 `apps`, `main` (Haupt-SFZ im ZIP), `license`, `credit`, `file` (relativ zum Manifest), `size`,
 `unpacked_size`, `sha256`, `files`, `source`.
 Im ZIP liegt alles unter `<id>/`, dazu `package.json` und die Lizenztexte der Quelle (`SOURCE-*`).
@@ -36,6 +36,7 @@ Dateinamen mit Version ändern sich nie: neue Inhalte bekommen eine neue Version
 
 - Nur Samples mit Lizenz, die Weitergabe in Apps erlaubt (CC0, CC BY). Lizenz vorher lesen.
 - Bei CC BY gehört `credit` in die App (Lizenzseite).
+- Jedes Paket hat genau eine `category` aus der Liste in `catalog.json`. Neue Kategorien hinten oder an passender Stelle ergänzen, Codes nie umbenennen.
 - Keine Markennamen in `name`. In `credit` nur, wo die Namensnennung es verlangt.
 
 ## Lizenzen

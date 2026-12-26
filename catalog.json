@@ -1,5 +1,152 @@
 {
   "format": 1,
+  "_categories": "Reihenfolge = Menü. Namen wie beim eingebauten Synth in allen Sprachen englisch (wie am Nord); Codes, die es dort gibt, gleich. keys = Clavinet, Cembalo usw., bell = Glocken und Mallets.",
+  "categories": [
+    {
+      "id": "piano",
+      "name": {
+        "de": "Piano",
+        "en": "Piano",
+        "it": "Piano",
+        "es": "Piano"
+      }
+    },
+    {
+      "id": "epiano",
+      "name": {
+        "de": "E-Piano",
+        "en": "E-Piano",
+        "it": "E-Piano",
+        "es": "E-Piano"
+      }
+    },
+    {
+      "id": "organ",
+      "name": {
+        "de": "Organ",
+        "en": "Organ",
+        "it": "Organ",
+        "es": "Organ"
+      }
+    },
+    {
+      "id": "keys",
+      "name": {
+        "de": "Keys",
+        "en": "Keys",
+        "it": "Keys",
+        "es": "Keys"
+      }
+    },
+    {
+      "id": "strings",
+      "name": {
+        "de": "Strings",
+        "en": "Strings",
+        "it": "Strings",
+        "es": "Strings"
+      }
+    },
+    {
+      "id": "brass",
+      "name": {
+        "de": "Brass",
+        "en": "Brass",
+        "it": "Brass",
+        "es": "Brass"
+      }
+    },
+    {
+      "id": "winds",
+      "name": {
+        "de": "Winds",
+        "en": "Winds",
+        "it": "Winds",
+        "es": "Winds"
+      }
+    },
+    {
+      "id": "choir",
+      "name": {
+        "de": "Choir",
+        "en": "Choir",
+        "it": "Choir",
+        "es": "Choir"
+      }
+    },
+    {
+      "id": "guitar",
+      "name": {
+        "de": "Guitar",
+        "en": "Guitar",
+        "it": "Guitar",
+        "es": "Guitar"
+      }
+    },
+    {
+      "id": "bass",
+      "name": {
+        "de": "Bass",
+        "en": "Bass",
+        "it": "Bass",
+        "es": "Bass"
+      }
+    },
+    {
+      "id": "bell",
+      "name": {
+        "de": "Bell",
+        "en": "Bell",
+        "it": "Bell",
+        "es": "Bell"
+      }
+    },
+    {
+      "id": "pad",
+      "name": {
+        "de": "Pad",
+        "en": "Pad",
+        "it": "Pad",
+        "es": "Pad"
+      }
+    },
+    {
+      "id": "lead",
+      "name": {
+        "de": "Lead",
+        "en": "Lead",
+        "it": "Lead",
+        "es": "Lead"
+      }
+    },
+    {
+      "id": "pluck",
+      "name": {
+        "de": "Pluck",
+        "en": "Pluck",
+        "it": "Pluck",
+        "es": "Pluck"
+      }
+    },
+    {
+      "id": "drums",
+      "name": {
+        "de": "Drums",
+        "en": "Drums",
+        "it": "Drums",
+        "es": "Drums"
+      }
+    },
+    {
+      "id": "fx",
+      "name": {
+        "de": "FX",
+        "en": "FX",
+        "it": "FX",
+        "es": "FX"
+      }
+    }
+  ],
   "packages": [
     {
       "id": "tine-ep-77",
@@ -11,13 +158,22 @@
         "es": "Piano eléctrico de láminas 77"
       },
       "category": "epiano",
-      "apps": ["ns4-buddy"],
+      "apps": [
+        "ns4-buddy"
+      ],
       "source": {
         "repo": "sfzinstruments/jlearman.jRhodes3c",
         "commit": "a61459a0cbf9c8f20d269b68693c656ff352de78",
         "path": "jRhodes3c-looped-flac-sfz",
-        "include": ["_jRhodes-stereo-looped.sfz", "*-stereo.flac", "README.txt"],
-        "license_files": ["LICENSE", "README.md"]
+        "include": [
+          "_jRhodes-stereo-looped.sfz",
+          "*-stereo.flac",
+          "README.txt"
+        ],
+        "license_files": [
+          "LICENSE",
+          "README.md"
+        ]
       },
       "main": "_jRhodes-stereo-looped.sfz",
       "license": "CC-BY-4.0",
@@ -33,13 +189,21 @@
         "es": "Electric Grand"
       },
       "category": "epiano",
-      "apps": ["ns4-buddy"],
+      "apps": [
+        "ns4-buddy"
+      ],
       "source": {
         "repo": "sfzinstruments/GregSullivan.E-Pianos",
         "commit": "8c3e581acda3594b553948ff0222d4f84a698376",
         "path": "CP80",
-        "include": ["*.sfz", "*.flac"],
-        "license_files": ["LICENSE", "README.md"]
+        "include": [
+          "*.sfz",
+          "*.flac"
+        ],
+        "license_files": [
+          "LICENSE",
+          "README.md"
+        ]
       },
       "main": "CP80.sfz",
       "license": "CC-BY-3.0",
@@ -55,13 +219,21 @@
         "es": "Piano eléctrico de lengüeta"
       },
       "category": "epiano",
-      "apps": ["ns4-buddy"],
+      "apps": [
+        "ns4-buddy"
+      ],
       "source": {
         "repo": "sfzinstruments/GregSullivan.E-Pianos",
         "commit": "8c3e581acda3594b553948ff0222d4f84a698376",
         "path": "Wurlitzer EP200",
-        "include": ["*.sfz", "*.flac"],
-        "license_files": ["LICENSE", "README.md"]
+        "include": [
+          "*.sfz",
+          "*.flac"
+        ],
+        "license_files": [
+          "LICENSE",
+          "README.md"
+        ]
       },
       "main": "Wurlitzer EP200.sfz",
       "license": "CC-BY-3.0",
@@ -77,13 +249,21 @@
         "es": "Piano de lengüeta punteada"
       },
       "category": "epiano",
-      "apps": ["ns4-buddy"],
+      "apps": [
+        "ns4-buddy"
+      ],
       "source": {
         "repo": "sfzinstruments/GregSullivan.E-Pianos",
         "commit": "8c3e581acda3594b553948ff0222d4f84a698376",
         "path": "Pianet T",
-        "include": ["*.sfz", "*.flac"],
-        "license_files": ["LICENSE", "README.md"]
+        "include": [
+          "*.sfz",
+          "*.flac"
+        ],
+        "license_files": [
+          "LICENSE",
+          "README.md"
+        ]
       },
       "main": "Pianet T.sfz",
       "license": "CC-BY-3.0",
